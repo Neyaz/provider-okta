@@ -21,16 +21,16 @@ type BookmarkObservation struct {
 	// Custom login page URL
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
-	// Enable self service
+	// Enable self service. Default is `false`
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
 	// Application notes for admins.
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
-	// Id of this apps authentication policy
+	// The ID of the associated app_signon_policy. If this property is removed from the application the default sign-on-policy will be associated with this application.
 	AuthenticationPolicy *string `json:"authenticationPolicy,omitempty" tf:"authentication_policy,omitempty"`
 
 	// Display auto submit toolbar
@@ -47,10 +47,10 @@ type BookmarkObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Pretty name of app.
+	// The Application's display name.
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
 	// URL of the application's logo
@@ -65,9 +65,10 @@ type BookmarkObservation struct {
 	// Sign on mode of application.
 	SignOnMode *string `json:"signOnMode,omitempty" tf:"sign_on_mode,omitempty"`
 
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
+	// The URL of the bookmark.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }
 
@@ -81,7 +82,7 @@ type BookmarkParameters struct {
 	// +kubebuilder:validation:Optional
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
-	// Enable self service
+	// Enable self service. Default is `false`
 	// +kubebuilder:validation:Optional
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
@@ -89,11 +90,11 @@ type BookmarkParameters struct {
 	// +kubebuilder:validation:Optional
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	// +kubebuilder:validation:Optional
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
-	// Id of this apps authentication policy
+	// The ID of the associated app_signon_policy. If this property is removed from the application the default sign-on-policy will be associated with this application.
 	// +kubebuilder:validation:Optional
 	AuthenticationPolicy *string `json:"authenticationPolicy,omitempty" tf:"authentication_policy,omitempty"`
 
@@ -113,11 +114,11 @@ type BookmarkParameters struct {
 	// +kubebuilder:validation:Optional
 	HideWeb *bool `json:"hideWeb,omitempty" tf:"hide_web,omitempty"`
 
-	// Pretty name of app.
+	// The Application's display name.
 	// +kubebuilder:validation:Optional
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	// +kubebuilder:validation:Optional
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
@@ -125,10 +126,11 @@ type BookmarkParameters struct {
 	// +kubebuilder:validation:Optional
 	RequestIntegration *bool `json:"requestIntegration,omitempty" tf:"request_integration,omitempty"`
 
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
+	// The URL of the bookmark.
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
 }

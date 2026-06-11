@@ -72,10 +72,10 @@ spec:
                       must be JSON due to various types Okta allows.
                     type: string
                   description:
-                    description: Group description
+                    description: The description of the Okta Group.
                     type: string
                   name:
-                    description: Group name
+                    description: The name of the Okta Group.
                     type: string
                   skipUsers:
                     description: Ignore users sync. This is a temporary solution until
@@ -281,12 +281,12 @@ spec:
                       must be JSON due to various types Okta allows.
                     type: string
                   description:
-                    description: Group description
+                    description: The description of the Okta Group.
                     type: string
                   id:
                     type: string
                   name:
-                    description: Group name
+                    description: The name of the Okta Group.
                     type: string
                   skipUsers:
                     description: Ignore users sync. This is a temporary solution until

@@ -18,7 +18,7 @@ type ServerClaimDefaultObservation struct {
 	// Specifies whether to include claims in token.
 	AlwaysIncludeInToken *bool `json:"alwaysIncludeInToken,omitempty" tf:"always_include_in_token,omitempty"`
 
-	// Auth server ID
+	// ID of the authorization server.
 	AuthServerID *string `json:"authServerId,omitempty" tf:"auth_server_id,omitempty"`
 
 	// Specifies whether the claim is for an access token `RESOURCE` or ID token `IDENTITY`.
@@ -26,7 +26,7 @@ type ServerClaimDefaultObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Default auth server claim name
+	// The name of the claim. Can be set to `sub`, `address`, `birthdate`, `email`,`email_verified`, `family_name`, `gender`, `given_name`, `locale`, `middle_name`, `name`, `nickname`,`phone_number`, `picture`, `preferred_username`, `profile`, `updated_at`, `website`, `zoneinfo`
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// Auth server claim list of scopes
@@ -35,7 +35,7 @@ type ServerClaimDefaultObservation struct {
 	// The status of the application.
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// The value of the claim.
+	// The value of the claim. Only required for `sub` claim.
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 
 	// The type of value of the claim.
@@ -48,7 +48,7 @@ type ServerClaimDefaultParameters struct {
 	// +kubebuilder:validation:Optional
 	AlwaysIncludeInToken *bool `json:"alwaysIncludeInToken,omitempty" tf:"always_include_in_token,omitempty"`
 
-	// Auth server ID
+	// ID of the authorization server.
 	// +crossplane:generate:reference:type=github.com/healthcarecom/provider-okta/apis/auth/v1alpha1.Server
 	// +crossplane:generate:reference:extractor=github.com/healthcarecom/provider-okta/apis/auth/v1alpha1.AuthServerID()
 	// +kubebuilder:validation:Optional
@@ -62,11 +62,11 @@ type ServerClaimDefaultParameters struct {
 	// +kubebuilder:validation:Optional
 	AuthServerIDSelector *v1.Selector `json:"authServerIdSelector,omitempty" tf:"-"`
 
-	// Default auth server claim name
+	// The name of the claim. Can be set to `sub`, `address`, `birthdate`, `email`,`email_verified`, `family_name`, `gender`, `given_name`, `locale`, `middle_name`, `name`, `nickname`,`phone_number`, `picture`, `preferred_username`, `profile`, `updated_at`, `website`, `zoneinfo`
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// The value of the claim.
+	// The value of the claim. Only required for `sub` claim.
 	// +kubebuilder:validation:Optional
 	Value *string `json:"value,omitempty" tf:"value,omitempty"`
 }

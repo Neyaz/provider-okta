@@ -14,66 +14,97 @@ import (
 )
 
 type OidcObservation struct {
+
+	// Specifies the account linking action for an IdP user. Default: `AUTO`
 	AccountLinkAction *string `json:"accountLinkAction,omitempty" tf:"account_link_action,omitempty"`
 
+	// Group memberships to determine link candidates.
 	AccountLinkGroupInclude []*string `json:"accountLinkGroupInclude,omitempty" tf:"account_link_group_include,omitempty"`
 
+	// The method of making an authorization request. It can be set to `HTTP-POST` or `HTTP-REDIRECT`.
 	AuthorizationBinding *string `json:"authorizationBinding,omitempty" tf:"authorization_binding,omitempty"`
 
+	// IdP Authorization Server (AS) endpoint to request consent from the user and obtain an authorization code grant.
 	AuthorizationURL *string `json:"authorizationUrl,omitempty" tf:"authorization_url,omitempty"`
 
+	// Unique identifier issued by AS for the Okta IdP instance.
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
+	// Action for a previously deprovisioned IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	DeprovisionedAction *string `json:"deprovisionedAction,omitempty" tf:"deprovisioned_action,omitempty"`
 
+	// Optional regular expression pattern used to filter untrusted IdP usernames.
+	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
+
+	// Provisioning action for IdP user's group memberships. It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`
 	GroupsAction *string `json:"groupsAction,omitempty" tf:"groups_action,omitempty"`
 
+	// List of Okta Group IDs to add an IdP user as a member with the `ASSIGN` `groups_action`.
 	GroupsAssignment []*string `json:"groupsAssignment,omitempty" tf:"groups_assignment,omitempty"`
 
+	// IdP user profile attribute name (case-insensitive) for an array value that contains group memberships.
 	GroupsAttribute *string `json:"groupsAttribute,omitempty" tf:"groups_attribute,omitempty"`
 
+	// Whitelist of Okta Group identifiers that are allowed for the `APPEND` or `SYNC` `groups_action`.
 	GroupsFilter []*string `json:"groupsFilter,omitempty" tf:"groups_filter,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Indicates whether Okta uses the original Okta org domain URL, custom domain URL, or dynamic. See Identity Provider attributes - issuerMode - https://developer.okta.com/docs/reference/api/idps/#identity-provider-attributes
+	// Indicates whether Okta uses the original Okta org domain URL, a custom domain URL, or dynamic. It can be `ORG_URL`, `CUSTOM_URL`, or `DYNAMIC`. Default: `ORG_URL`
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
+	// URI that identifies the issuer.
 	IssuerURL *string `json:"issuerUrl,omitempty" tf:"issuer_url,omitempty"`
 
+	// The method of making a request for the OIDC JWKS. It can be set to `HTTP-POST` or `HTTP-REDIRECT`
 	JwksBinding *string `json:"jwksBinding,omitempty" tf:"jwks_binding,omitempty"`
 
+	// Endpoint where the keys signer publishes its keys in a JWK Set.
 	JwksURL *string `json:"jwksUrl,omitempty" tf:"jwks_url,omitempty"`
 
+	// Maximum allowable clock-skew when processing messages from the IdP.
 	MaxClockSkew *float64 `json:"maxClockSkew,omitempty" tf:"max_clock_skew,omitempty"`
 
 	// Name of the IdP
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// Require Proof Key for Code Exchange (PKCE) for additional verification key rotation mode. See: https://developer.okta.com/docs/reference/api/idps/#oauth-2-0-and-openid-connect-client-object
+	PkceRequired *bool `json:"pkceRequired,omitempty" tf:"pkce_required,omitempty"`
+
+	// Determines if the IdP should act as a source of truth for user profile attributes.
 	ProfileMaster *bool `json:"profileMaster,omitempty" tf:"profile_master,omitempty"`
 
+	// The type of protocol to use. It can be `OIDC` or `OAUTH2`. Default: `OIDC`
 	ProtocolType *string `json:"protocolType,omitempty" tf:"protocol_type,omitempty"`
 
+	// Provisioning action for an IdP user during authentication. Default: `AUTO`
 	ProvisioningAction *string `json:"provisioningAction,omitempty" tf:"provisioning_action,omitempty"`
 
-	// The HMAC Signature Algorithm used when signing an authorization request
+	// The HMAC Signature Algorithm used when signing an authorization request. Defaults to `HS256`. It can be `HS256`, `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE: `SHA-256` an undocumented legacy value and not continue to be valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object
 	RequestSignatureAlgorithm *string `json:"requestSignatureAlgorithm,omitempty" tf:"request_signature_algorithm,omitempty"`
 
-	// Specifies whether to digitally sign an authorization request to the IdP
+	// Specifies whether to digitally sign an AuthnRequest messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST` or `NONE`.
 	RequestSignatureScope *string `json:"requestSignatureScope,omitempty" tf:"request_signature_scope,omitempty"`
 
+	// The scopes of the IdP.
 	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
 
+	// Default to `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
+	// Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
 	SubjectMatchAttribute *string `json:"subjectMatchAttribute,omitempty" tf:"subject_match_attribute,omitempty"`
 
+	// Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
 	SubjectMatchType *string `json:"subjectMatchType,omitempty" tf:"subject_match_type,omitempty"`
 
+	// Action for a previously suspended IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	SuspendedAction *string `json:"suspendedAction,omitempty" tf:"suspended_action,omitempty"`
 
+	// The method of making a token request. It can be set to `HTTP-POST` or `HTTP-REDIRECT`.
 	TokenBinding *string `json:"tokenBinding,omitempty" tf:"token_binding,omitempty"`
 
+	// IdP Authorization Server (AS) endpoint to exchange the authorization code grant for an access token.
 	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
 
 	// Type of OIDC IdP.
@@ -81,61 +112,83 @@ type OidcObservation struct {
 
 	UserInfoBinding *string `json:"userInfoBinding,omitempty" tf:"user_info_binding,omitempty"`
 
+	// Protected resource endpoint that returns claims about the authenticated user.
 	UserInfoURL *string `json:"userInfoUrl,omitempty" tf:"user_info_url,omitempty"`
 
+	// User type ID. Can be used as `target_id` in the `okta_profile_mapping` resource.
 	UserTypeID *string `json:"userTypeId,omitempty" tf:"user_type_id,omitempty"`
 
+	// Okta EL Expression to generate or transform a unique username for the IdP user. Default: `idpuser.email`
 	UsernameTemplate *string `json:"usernameTemplate,omitempty" tf:"username_template,omitempty"`
 }
 
 type OidcParameters struct {
 
+	// Specifies the account linking action for an IdP user. Default: `AUTO`
 	// +kubebuilder:validation:Optional
 	AccountLinkAction *string `json:"accountLinkAction,omitempty" tf:"account_link_action,omitempty"`
 
+	// Group memberships to determine link candidates.
 	// +kubebuilder:validation:Optional
 	AccountLinkGroupInclude []*string `json:"accountLinkGroupInclude,omitempty" tf:"account_link_group_include,omitempty"`
 
+	// The method of making an authorization request. It can be set to `HTTP-POST` or `HTTP-REDIRECT`.
 	// +kubebuilder:validation:Optional
 	AuthorizationBinding *string `json:"authorizationBinding,omitempty" tf:"authorization_binding,omitempty"`
 
+	// IdP Authorization Server (AS) endpoint to request consent from the user and obtain an authorization code grant.
 	// +kubebuilder:validation:Optional
 	AuthorizationURL *string `json:"authorizationUrl,omitempty" tf:"authorization_url,omitempty"`
 
+	// Unique identifier issued by AS for the Okta IdP instance.
 	// +kubebuilder:validation:Optional
 	ClientID *string `json:"clientId,omitempty" tf:"client_id,omitempty"`
 
+	// Client secret issued by AS for the Okta IdP instance.
 	// +kubebuilder:validation:Optional
 	ClientSecretSecretRef v1.SecretKeySelector `json:"clientSecretSecretRef" tf:"-"`
 
+	// Action for a previously deprovisioned IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	// +kubebuilder:validation:Optional
 	DeprovisionedAction *string `json:"deprovisionedAction,omitempty" tf:"deprovisioned_action,omitempty"`
 
+	// Optional regular expression pattern used to filter untrusted IdP usernames.
+	// +kubebuilder:validation:Optional
+	Filter *string `json:"filter,omitempty" tf:"filter,omitempty"`
+
+	// Provisioning action for IdP user's group memberships. It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`
 	// +kubebuilder:validation:Optional
 	GroupsAction *string `json:"groupsAction,omitempty" tf:"groups_action,omitempty"`
 
+	// List of Okta Group IDs to add an IdP user as a member with the `ASSIGN` `groups_action`.
 	// +kubebuilder:validation:Optional
 	GroupsAssignment []*string `json:"groupsAssignment,omitempty" tf:"groups_assignment,omitempty"`
 
+	// IdP user profile attribute name (case-insensitive) for an array value that contains group memberships.
 	// +kubebuilder:validation:Optional
 	GroupsAttribute *string `json:"groupsAttribute,omitempty" tf:"groups_attribute,omitempty"`
 
+	// Whitelist of Okta Group identifiers that are allowed for the `APPEND` or `SYNC` `groups_action`.
 	// +kubebuilder:validation:Optional
 	GroupsFilter []*string `json:"groupsFilter,omitempty" tf:"groups_filter,omitempty"`
 
-	// Indicates whether Okta uses the original Okta org domain URL, custom domain URL, or dynamic. See Identity Provider attributes - issuerMode - https://developer.okta.com/docs/reference/api/idps/#identity-provider-attributes
+	// Indicates whether Okta uses the original Okta org domain URL, a custom domain URL, or dynamic. It can be `ORG_URL`, `CUSTOM_URL`, or `DYNAMIC`. Default: `ORG_URL`
 	// +kubebuilder:validation:Optional
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
+	// URI that identifies the issuer.
 	// +kubebuilder:validation:Optional
 	IssuerURL *string `json:"issuerUrl,omitempty" tf:"issuer_url,omitempty"`
 
+	// The method of making a request for the OIDC JWKS. It can be set to `HTTP-POST` or `HTTP-REDIRECT`
 	// +kubebuilder:validation:Optional
 	JwksBinding *string `json:"jwksBinding,omitempty" tf:"jwks_binding,omitempty"`
 
+	// Endpoint where the keys signer publishes its keys in a JWK Set.
 	// +kubebuilder:validation:Optional
 	JwksURL *string `json:"jwksUrl,omitempty" tf:"jwks_url,omitempty"`
 
+	// Maximum allowable clock-skew when processing messages from the IdP.
 	// +kubebuilder:validation:Optional
 	MaxClockSkew *float64 `json:"maxClockSkew,omitempty" tf:"max_clock_skew,omitempty"`
 
@@ -143,50 +196,66 @@ type OidcParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// Require Proof Key for Code Exchange (PKCE) for additional verification key rotation mode. See: https://developer.okta.com/docs/reference/api/idps/#oauth-2-0-and-openid-connect-client-object
+	// +kubebuilder:validation:Optional
+	PkceRequired *bool `json:"pkceRequired,omitempty" tf:"pkce_required,omitempty"`
+
+	// Determines if the IdP should act as a source of truth for user profile attributes.
 	// +kubebuilder:validation:Optional
 	ProfileMaster *bool `json:"profileMaster,omitempty" tf:"profile_master,omitempty"`
 
+	// The type of protocol to use. It can be `OIDC` or `OAUTH2`. Default: `OIDC`
 	// +kubebuilder:validation:Optional
 	ProtocolType *string `json:"protocolType,omitempty" tf:"protocol_type,omitempty"`
 
+	// Provisioning action for an IdP user during authentication. Default: `AUTO`
 	// +kubebuilder:validation:Optional
 	ProvisioningAction *string `json:"provisioningAction,omitempty" tf:"provisioning_action,omitempty"`
 
-	// The HMAC Signature Algorithm used when signing an authorization request
+	// The HMAC Signature Algorithm used when signing an authorization request. Defaults to `HS256`. It can be `HS256`, `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE: `SHA-256` an undocumented legacy value and not continue to be valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object
 	// +kubebuilder:validation:Optional
 	RequestSignatureAlgorithm *string `json:"requestSignatureAlgorithm,omitempty" tf:"request_signature_algorithm,omitempty"`
 
-	// Specifies whether to digitally sign an authorization request to the IdP
+	// Specifies whether to digitally sign an AuthnRequest messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST` or `NONE`.
 	// +kubebuilder:validation:Optional
 	RequestSignatureScope *string `json:"requestSignatureScope,omitempty" tf:"request_signature_scope,omitempty"`
 
+	// The scopes of the IdP.
 	// +kubebuilder:validation:Optional
 	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
 
+	// Default to `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
+	// Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
 	// +kubebuilder:validation:Optional
 	SubjectMatchAttribute *string `json:"subjectMatchAttribute,omitempty" tf:"subject_match_attribute,omitempty"`
 
+	// Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
 	// +kubebuilder:validation:Optional
 	SubjectMatchType *string `json:"subjectMatchType,omitempty" tf:"subject_match_type,omitempty"`
 
+	// Action for a previously suspended IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	// +kubebuilder:validation:Optional
 	SuspendedAction *string `json:"suspendedAction,omitempty" tf:"suspended_action,omitempty"`
 
+	// The method of making a token request. It can be set to `HTTP-POST` or `HTTP-REDIRECT`.
 	// +kubebuilder:validation:Optional
 	TokenBinding *string `json:"tokenBinding,omitempty" tf:"token_binding,omitempty"`
 
+	// IdP Authorization Server (AS) endpoint to exchange the authorization code grant for an access token.
 	// +kubebuilder:validation:Optional
 	TokenURL *string `json:"tokenUrl,omitempty" tf:"token_url,omitempty"`
 
 	// +kubebuilder:validation:Optional
 	UserInfoBinding *string `json:"userInfoBinding,omitempty" tf:"user_info_binding,omitempty"`
 
+	// Protected resource endpoint that returns claims about the authenticated user.
 	// +kubebuilder:validation:Optional
 	UserInfoURL *string `json:"userInfoUrl,omitempty" tf:"user_info_url,omitempty"`
 
+	// Okta EL Expression to generate or transform a unique username for the IdP user. Default: `idpuser.email`
 	// +kubebuilder:validation:Optional
 	UsernameTemplate *string `json:"usernameTemplate,omitempty" tf:"username_template,omitempty"`
 }

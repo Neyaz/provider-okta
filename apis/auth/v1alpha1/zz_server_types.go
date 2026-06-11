@@ -15,7 +15,7 @@ import (
 
 type ServerObservation struct {
 
-	// Currently Okta only supports a single value here
+	// The recipients that the tokens are intended for. This becomes the `aud` claim in an access token. Currently Okta only supports a single value here.
 	Audiences []*string `json:"audiences,omitempty" tf:"audiences,omitempty"`
 
 	// The timestamp when the authorization server started to use the `kid` for signing tokens.
@@ -24,7 +24,7 @@ type ServerObservation struct {
 	// The timestamp when the authorization server changes the key for signing tokens. Only returned when `credentials_rotation_mode` is `AUTO`.
 	CredentialsNextRotation *string `json:"credentialsNextRotation,omitempty" tf:"credentials_next_rotation,omitempty"`
 
-	// Credential rotation mode, in many cases you cannot set this to MANUAL, the API will ignore the value and you will get a perpetual diff. This should rarely be used.
+	// The key rotation mode for the authorization server. Can be `AUTO` or `MANUAL`. Default: `AUTO`
 	CredentialsRotationMode *string `json:"credentialsRotationMode,omitempty" tf:"credentials_rotation_mode,omitempty"`
 
 	// The description of the authorization server.
@@ -32,10 +32,10 @@ type ServerObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// allows you to use a custom issuer URL
+	// The complete URL for a Custom Authorization Server. This becomes the `iss` claim in an access token.
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
-	// *Early Access Property*. Indicates which value is specified in the issuer of the tokens that a Custom Authorization Server returns: the original Okta org domain URL or a custom domain URL
+	// *Early Access Property*. Allows you to use a custom issuer URL. It can be set to `CUSTOM_URL`, `ORG_URL`, or `DYNAMIC`. Default: `ORG_URL`
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
 	// The ID of the JSON Web Key used for signing tokens issued by the authorization server.
@@ -44,16 +44,17 @@ type ServerObservation struct {
 	// The name of the authorization server.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// Default to `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
 type ServerParameters struct {
 
-	// Currently Okta only supports a single value here
+	// The recipients that the tokens are intended for. This becomes the `aud` claim in an access token. Currently Okta only supports a single value here.
 	// +kubebuilder:validation:Optional
 	Audiences []*string `json:"audiences,omitempty" tf:"audiences,omitempty"`
 
-	// Credential rotation mode, in many cases you cannot set this to MANUAL, the API will ignore the value and you will get a perpetual diff. This should rarely be used.
+	// The key rotation mode for the authorization server. Can be `AUTO` or `MANUAL`. Default: `AUTO`
 	// +kubebuilder:validation:Optional
 	CredentialsRotationMode *string `json:"credentialsRotationMode,omitempty" tf:"credentials_rotation_mode,omitempty"`
 
@@ -61,7 +62,7 @@ type ServerParameters struct {
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// *Early Access Property*. Indicates which value is specified in the issuer of the tokens that a Custom Authorization Server returns: the original Okta org domain URL or a custom domain URL
+	// *Early Access Property*. Allows you to use a custom issuer URL. It can be set to `CUSTOM_URL`, `ORG_URL`, or `DYNAMIC`. Default: `ORG_URL`
 	// +kubebuilder:validation:Optional
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
@@ -69,6 +70,7 @@ type ServerParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// Default to `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }

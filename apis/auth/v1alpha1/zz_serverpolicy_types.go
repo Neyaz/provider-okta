@@ -32,6 +32,7 @@ type ServerPolicyObservation struct {
 	// Priority of the auth server policy
 	Priority *float64 `json:"priority,omitempty" tf:"priority,omitempty"`
 
+	// Default to `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }
 
@@ -67,6 +68,7 @@ type ServerPolicyParameters struct {
 	// +kubebuilder:validation:Optional
 	Priority *float64 `json:"priority,omitempty" tf:"priority,omitempty"`
 
+	// Default to `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 }

@@ -68,10 +68,14 @@ spec:
               forProvider:
                 properties:
                   expressionType:
+                    description: The expression type to use to invoke the rule. The
+                      default is `urn:okta:expression:1.0`.
                     type: string
                   expressionValue:
+                    description: The expression value.
                     type: string
                   groupAssignments:
+                    description: The list of group ids to assign the users to.
                     items:
                       type: string
                     type: array
@@ -153,12 +157,15 @@ spec:
                         type: object
                     type: object
                   name:
+                    description: The name of the Group Rule (min character 1; max
+                      characters 50).
                     type: string
                   removeAssignedUsers:
                     description: Remove users added by this rule from the assigned
-                      group after deleting this resource
+                      group after deleting this resource. Default is `false`
                     type: boolean
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   usersExcluded:
                     description: The list of user IDs that would be excluded when
@@ -364,22 +371,29 @@ spec:
               atProvider:
                 properties:
                   expressionType:
+                    description: The expression type to use to invoke the rule. The
+                      default is `urn:okta:expression:1.0`.
                     type: string
                   expressionValue:
+                    description: The expression value.
                     type: string
                   groupAssignments:
+                    description: The list of group ids to assign the users to.
                     items:
                       type: string
                     type: array
                   id:
                     type: string
                   name:
+                    description: The name of the Group Rule (min character 1; max
+                      characters 50).
                     type: string
                   removeAssignedUsers:
                     description: Remove users added by this rule from the assigned
-                      group after deleting this resource
+                      group after deleting this resource. Default is `false`
                     type: boolean
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   usersExcluded:
                     description: The list of user IDs that would be excluded when

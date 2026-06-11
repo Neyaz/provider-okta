@@ -21,13 +21,13 @@ type ThreeFieldObservation struct {
 	// Custom login page URL
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
-	// Enable self service
+	// Enable self service. Default is `false`
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
 	// Application notes for admins.
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
 	// Display auto submit toolbar
@@ -36,7 +36,7 @@ type ThreeFieldObservation struct {
 	// Login button field CSS selector
 	ButtonSelector *string `json:"buttonSelector,omitempty" tf:"button_selector,omitempty"`
 
-	// Application credentials scheme
+	// Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`, `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`, or `SHARED_USERNAME_AND_PASSWORD`
 	CredentialsScheme *string `json:"credentialsScheme,omitempty" tf:"credentials_scheme,omitempty"`
 
 	// Application notes for end users.
@@ -56,10 +56,10 @@ type ThreeFieldObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Pretty name of app.
+	// The Application's display name.
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
 	// URL of the application's logo
@@ -71,7 +71,7 @@ type ThreeFieldObservation struct {
 	// Login password field CSS selector
 	PasswordSelector *string `json:"passwordSelector,omitempty" tf:"password_selector,omitempty"`
 
-	// Allow user to reveal password
+	// Allow user to reveal password. It can not be set to `true` if `credentials_scheme` is `ADMIN_SETS_CREDENTIALS`, `SHARED_USERNAME_AND_PASSWORD` or `EXTERNAL_PASSWORD_SYNC`.
 	RevealPassword *bool `json:"revealPassword,omitempty" tf:"reveal_password,omitempty"`
 
 	// Shared password, required for certain schemes.
@@ -83,7 +83,7 @@ type ThreeFieldObservation struct {
 	// Sign on mode of application.
 	SignOnMode *string `json:"signOnMode,omitempty" tf:"sign_on_mode,omitempty"`
 
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// Login URL
@@ -92,16 +92,16 @@ type ThreeFieldObservation struct {
 	// A regex that further restricts URL to the specified regex
 	URLRegex *string `json:"urlRegex,omitempty" tf:"url_regex,omitempty"`
 
-	// Username template
+	// Username template. Default: `${source.login}`
 	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
 
-	// Push username on update
+	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
 	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
 
 	// Username template suffix
 	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
 
-	// Username template type
+	// Username template type. Default: `BUILT_IN`
 	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 
 	// Login username field CSS selector
@@ -118,7 +118,7 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
-	// Enable self service
+	// Enable self service. Default is `false`
 	// +kubebuilder:validation:Optional
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
@@ -126,7 +126,7 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	// +kubebuilder:validation:Optional
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
@@ -138,7 +138,7 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	ButtonSelector *string `json:"buttonSelector,omitempty" tf:"button_selector,omitempty"`
 
-	// Application credentials scheme
+	// Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`, `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`, or `SHARED_USERNAME_AND_PASSWORD`
 	// +kubebuilder:validation:Optional
 	CredentialsScheme *string `json:"credentialsScheme,omitempty" tf:"credentials_scheme,omitempty"`
 
@@ -162,11 +162,11 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	HideWeb *bool `json:"hideWeb,omitempty" tf:"hide_web,omitempty"`
 
-	// Pretty name of app.
+	// The Application's display name.
 	// +kubebuilder:validation:Optional
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	// +kubebuilder:validation:Optional
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
@@ -174,7 +174,7 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordSelector *string `json:"passwordSelector,omitempty" tf:"password_selector,omitempty"`
 
-	// Allow user to reveal password
+	// Allow user to reveal password. It can not be set to `true` if `credentials_scheme` is `ADMIN_SETS_CREDENTIALS`, `SHARED_USERNAME_AND_PASSWORD` or `EXTERNAL_PASSWORD_SYNC`.
 	// +kubebuilder:validation:Optional
 	RevealPassword *bool `json:"revealPassword,omitempty" tf:"reveal_password,omitempty"`
 
@@ -186,7 +186,7 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	SharedUsername *string `json:"sharedUsername,omitempty" tf:"shared_username,omitempty"`
 
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
@@ -198,11 +198,11 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	URLRegex *string `json:"urlRegex,omitempty" tf:"url_regex,omitempty"`
 
-	// Username template
+	// Username template. Default: `${source.login}`
 	// +kubebuilder:validation:Optional
 	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
 
-	// Push username on update
+	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
 	// +kubebuilder:validation:Optional
 	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
 
@@ -210,7 +210,7 @@ type ThreeFieldParameters struct {
 	// +kubebuilder:validation:Optional
 	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
 
-	// Username template type
+	// Username template type. Default: `BUILT_IN`
 	// +kubebuilder:validation:Optional
 	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 

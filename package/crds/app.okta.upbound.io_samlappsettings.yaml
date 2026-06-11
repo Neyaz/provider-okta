@@ -69,7 +69,7 @@ spec:
               forProvider:
                 properties:
                   appId:
-                    description: Application ID
+                    description: ID of the application.
                     type: string
                   appIdRef:
                     description: Reference to a SAML in app to populate appId.
@@ -343,7 +343,7 @@ spec:
               atProvider:
                 properties:
                   appId:
-                    description: Application ID
+                    description: ID of the application.
                     type: string
                   id:
                     type: string

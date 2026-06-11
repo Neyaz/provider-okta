@@ -18,12 +18,12 @@ type GroupObservation struct {
 	// JSON formatted custom attributes for a group. It must be JSON due to various types Okta allows.
 	CustomProfileAttributes *string `json:"customProfileAttributes,omitempty" tf:"custom_profile_attributes,omitempty"`
 
-	// Group description
+	// The description of the Okta Group.
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Group name
+	// The name of the Okta Group.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// Ignore users sync. This is a temporary solution until 'users' field is supported in all the app-like resources
@@ -36,11 +36,11 @@ type GroupParameters struct {
 	// +kubebuilder:validation:Optional
 	CustomProfileAttributes *string `json:"customProfileAttributes,omitempty" tf:"custom_profile_attributes,omitempty"`
 
-	// Group description
+	// The description of the Okta Group.
 	// +kubebuilder:validation:Optional
 	Description *string `json:"description,omitempty" tf:"description,omitempty"`
 
-	// Group name
+	// The name of the Okta Group.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 

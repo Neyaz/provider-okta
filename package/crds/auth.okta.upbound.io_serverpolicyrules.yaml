@@ -149,8 +149,13 @@ spec:
                         type: object
                     type: object
                   grantTypeWhitelist:
-                    description: 'Accepted grant type values: authorization_code,
-                      implicit, password, client_credentials'
+                    description: Accepted grant type values, `authorization_code`,
+                      `implicit`, `password`, `client_credentials`, `urn:ietf:params:oauth:grant-type:saml2-bearer`
+                      (*Early Access Property*), `urn:ietf:params:oauth:grant-type:token-exchange`
+                      (*Early Access Property*),`urn:ietf:params:oauth:grant-type:device_code`
+                      (*Early Access Property*), `interaction_code` (*OIE only*).
+                      For `implicit` value either `user_whitelist` or `group_whitelist`
+                      should be set.
                     items:
                       type: string
                     type: array
@@ -266,6 +271,7 @@ spec:
                       type: string
                     type: array
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   type:
                     description: Auth server policy rule type, unlikely this will
@@ -488,8 +494,13 @@ spec:
                     description: Auth server ID
                     type: string
                   grantTypeWhitelist:
-                    description: 'Accepted grant type values: authorization_code,
-                      implicit, password, client_credentials'
+                    description: Accepted grant type values, `authorization_code`,
+                      `implicit`, `password`, `client_credentials`, `urn:ietf:params:oauth:grant-type:saml2-bearer`
+                      (*Early Access Property*), `urn:ietf:params:oauth:grant-type:token-exchange`
+                      (*Early Access Property*),`urn:ietf:params:oauth:grant-type:device_code`
+                      (*Early Access Property*), `interaction_code` (*OIE only*).
+                      For `implicit` value either `user_whitelist` or `group_whitelist`
+                      should be set.
                     items:
                       type: string
                     type: array
@@ -534,6 +545,7 @@ spec:
                       type: string
                     type: array
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   system:
                     description: The rule is the system (default) rule for its associated

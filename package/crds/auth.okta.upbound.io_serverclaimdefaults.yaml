@@ -72,7 +72,7 @@ spec:
                     description: Specifies whether to include claims in token.
                     type: boolean
                   authServerId:
-                    description: Auth server ID
+                    description: ID of the authorization server.
                     type: string
                   authServerIdRef:
                     description: Reference to a Server in auth to populate authServerId.
@@ -148,10 +148,14 @@ spec:
                         type: object
                     type: object
                   name:
-                    description: Default auth server claim name
+                    description: The name of the claim. Can be set to `sub`, `address`,
+                      `birthdate`, `email`,`email_verified`, `family_name`, `gender`,
+                      `given_name`, `locale`, `middle_name`, `name`, `nickname`,`phone_number`,
+                      `picture`, `preferred_username`, `profile`, `updated_at`, `website`,
+                      `zoneinfo`
                     type: string
                   value:
-                    description: The value of the claim.
+                    description: The value of the claim. Only required for `sub` claim.
                     type: string
                 type: object
               managementPolicy:
@@ -352,7 +356,7 @@ spec:
                     description: Specifies whether to include claims in token.
                     type: boolean
                   authServerId:
-                    description: Auth server ID
+                    description: ID of the authorization server.
                     type: string
                   claimType:
                     description: Specifies whether the claim is for an access token
@@ -361,7 +365,11 @@ spec:
                   id:
                     type: string
                   name:
-                    description: Default auth server claim name
+                    description: The name of the claim. Can be set to `sub`, `address`,
+                      `birthdate`, `email`,`email_verified`, `family_name`, `gender`,
+                      `given_name`, `locale`, `middle_name`, `name`, `nickname`,`phone_number`,
+                      `picture`, `preferred_username`, `profile`, `updated_at`, `website`,
+                      `zoneinfo`
                     type: string
                   scopes:
                     description: Auth server claim list of scopes
@@ -372,7 +380,7 @@ spec:
                     description: The status of the application.
                     type: string
                   value:
-                    description: The value of the claim.
+                    description: The value of the claim. Only required for `sub` claim.
                     type: string
                   valueType:
                     description: The type of value of the claim.

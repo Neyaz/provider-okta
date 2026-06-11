@@ -68,28 +68,29 @@ spec:
               forProvider:
                 properties:
                   audiences:
-                    description: Currently Okta only supports a single value here
+                    description: The recipients that the tokens are intended for.
+                      This becomes the `aud` claim in an access token. Currently Okta
+                      only supports a single value here.
                     items:
                       type: string
                     type: array
                   credentialsRotationMode:
-                    description: Credential rotation mode, in many cases you cannot
-                      set this to MANUAL, the API will ignore the value and you will
-                      get a perpetual diff. This should rarely be used.
+                    description: 'The key rotation mode for the authorization server.
+                      Can be `AUTO` or `MANUAL`. Default: `AUTO`'
                     type: string
                   description:
                     description: The description of the authorization server.
                     type: string
                   issuerMode:
-                    description: '*Early Access Property*. Indicates which value is
-                      specified in the issuer of the tokens that a Custom Authorization
-                      Server returns: the original Okta org domain URL or a custom
-                      domain URL'
+                    description: '*Early Access Property*. Allows you to use a custom
+                      issuer URL. It can be set to `CUSTOM_URL`, `ORG_URL`, or `DYNAMIC`.
+                      Default: `ORG_URL`'
                     type: string
                   name:
                     description: The name of the authorization server.
                     type: string
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                 type: object
               managementPolicy:
@@ -289,7 +290,9 @@ spec:
               atProvider:
                 properties:
                   audiences:
-                    description: Currently Okta only supports a single value here
+                    description: The recipients that the tokens are intended for.
+                      This becomes the `aud` claim in an access token. Currently Okta
+                      only supports a single value here.
                     items:
                       type: string
                     type: array
@@ -303,9 +306,8 @@ spec:
                       is `AUTO`.
                     type: string
                   credentialsRotationMode:
-                    description: Credential rotation mode, in many cases you cannot
-                      set this to MANUAL, the API will ignore the value and you will
-                      get a perpetual diff. This should rarely be used.
+                    description: 'The key rotation mode for the authorization server.
+                      Can be `AUTO` or `MANUAL`. Default: `AUTO`'
                     type: string
                   description:
                     description: The description of the authorization server.
@@ -313,13 +315,13 @@ spec:
                   id:
                     type: string
                   issuer:
-                    description: allows you to use a custom issuer URL
+                    description: The complete URL for a Custom Authorization Server.
+                      This becomes the `iss` claim in an access token.
                     type: string
                   issuerMode:
-                    description: '*Early Access Property*. Indicates which value is
-                      specified in the issuer of the tokens that a Custom Authorization
-                      Server returns: the original Okta org domain URL or a custom
-                      domain URL'
+                    description: '*Early Access Property*. Allows you to use a custom
+                      issuer URL. It can be set to `CUSTOM_URL`, `ORG_URL`, or `DYNAMIC`.
+                      Default: `ORG_URL`'
                     type: string
                   kid:
                     description: The ID of the JSON Web Key used for signing tokens
@@ -329,6 +331,7 @@ spec:
                     description: The name of the authorization server.
                     type: string
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                 type: object
               conditions:

@@ -19,13 +19,13 @@ type BaseSchemaPropertyObservation struct {
 	// Subschema unique string identifier
 	Index *string `json:"index,omitempty" tf:"index,omitempty"`
 
-	// SubSchema profile manager, if not set it will inherit its setting.
+	// Master priority for the user schema property. It can be set to `PROFILE_MASTER` or `OKTA`. Default: `PROFILE_MASTER`
 	Master *string `json:"master,omitempty" tf:"master,omitempty"`
 
 	// The validation pattern to use for the subschema. Must be in form of '.+', or '[<pattern>]+' if present.'
 	Pattern *string `json:"pattern,omitempty" tf:"pattern,omitempty"`
 
-	// SubSchema permissions: HIDE, READ_ONLY, or READ_WRITE.
+	// Access control permissions for the property. It can be set to `READ_WRITE`, `READ_ONLY`, `HIDE`. Default: `READ_ONLY`
 	Permissions *string `json:"permissions,omitempty" tf:"permissions,omitempty"`
 
 	// Whether the subschema is required
@@ -34,10 +34,10 @@ type BaseSchemaPropertyObservation struct {
 	// Subschema title (display name)
 	Title *string `json:"title,omitempty" tf:"title,omitempty"`
 
-	// Subschema type: string, boolean, number, integer, array, or object
+	// The type of the schema property. It can be `string`, `boolean`, `number`, `integer`, `array`, or `object`
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// Custom subschema user type
+	// User type ID. By default, it is `default`
 	UserType *string `json:"userType,omitempty" tf:"user_type,omitempty"`
 }
 
@@ -47,7 +47,7 @@ type BaseSchemaPropertyParameters struct {
 	// +kubebuilder:validation:Optional
 	Index *string `json:"index,omitempty" tf:"index,omitempty"`
 
-	// SubSchema profile manager, if not set it will inherit its setting.
+	// Master priority for the user schema property. It can be set to `PROFILE_MASTER` or `OKTA`. Default: `PROFILE_MASTER`
 	// +kubebuilder:validation:Optional
 	Master *string `json:"master,omitempty" tf:"master,omitempty"`
 
@@ -55,7 +55,7 @@ type BaseSchemaPropertyParameters struct {
 	// +kubebuilder:validation:Optional
 	Pattern *string `json:"pattern,omitempty" tf:"pattern,omitempty"`
 
-	// SubSchema permissions: HIDE, READ_ONLY, or READ_WRITE.
+	// Access control permissions for the property. It can be set to `READ_WRITE`, `READ_ONLY`, `HIDE`. Default: `READ_ONLY`
 	// +kubebuilder:validation:Optional
 	Permissions *string `json:"permissions,omitempty" tf:"permissions,omitempty"`
 
@@ -67,11 +67,11 @@ type BaseSchemaPropertyParameters struct {
 	// +kubebuilder:validation:Optional
 	Title *string `json:"title,omitempty" tf:"title,omitempty"`
 
-	// Subschema type: string, boolean, number, integer, array, or object
+	// The type of the schema property. It can be `string`, `boolean`, `number`, `integer`, `array`, or `object`
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// Custom subschema user type
+	// User type ID. By default, it is `default`
 	// +kubebuilder:validation:Optional
 	UserType *string `json:"userType,omitempty" tf:"user_type,omitempty"`
 }

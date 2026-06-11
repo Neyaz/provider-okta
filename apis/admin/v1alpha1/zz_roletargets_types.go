@@ -18,7 +18,7 @@ type RoleTargetsObservation struct {
 	// List of app names (name represents set of app instances) or a combination of app name and app instance ID (like 'salesforce' or 'facebook.0oapsqQ6dv19pqyEo0g3')
 	Apps []*string `json:"apps,omitempty" tf:"apps,omitempty"`
 
-	// List of group IDs
+	// List of group IDs. Conflicts with apps
 	Groups []*string `json:"groups,omitempty" tf:"groups,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -26,7 +26,7 @@ type RoleTargetsObservation struct {
 	// ID of a role
 	RoleID *string `json:"roleId,omitempty" tf:"role_id,omitempty"`
 
-	// Type of the role that is assigned to the user and supports optional targets
+	// Type of the role that is assigned to the user and supports optional targets. See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles)
 	RoleType *string `json:"roleType,omitempty" tf:"role_type,omitempty"`
 
 	// User associated with the role
@@ -39,11 +39,11 @@ type RoleTargetsParameters struct {
 	// +kubebuilder:validation:Optional
 	Apps []*string `json:"apps,omitempty" tf:"apps,omitempty"`
 
-	// List of group IDs
+	// List of group IDs. Conflicts with apps
 	// +kubebuilder:validation:Optional
 	Groups []*string `json:"groups,omitempty" tf:"groups,omitempty"`
 
-	// Type of the role that is assigned to the user and supports optional targets
+	// Type of the role that is assigned to the user and supports optional targets. See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles)
 	// +kubebuilder:validation:Optional
 	RoleType *string `json:"roleType,omitempty" tf:"role_type,omitempty"`
 

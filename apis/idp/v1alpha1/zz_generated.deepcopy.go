@@ -111,6 +111,11 @@ func (in *OidcObservation) DeepCopyInto(out *OidcObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Filter != nil {
+		in, out := &in.Filter, &out.Filter
+		*out = new(string)
+		**out = **in
+	}
 	if in.GroupsAction != nil {
 		in, out := &in.GroupsAction, &out.GroupsAction
 		*out = new(string)
@@ -176,6 +181,11 @@ func (in *OidcObservation) DeepCopyInto(out *OidcObservation) {
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
+		**out = **in
+	}
+	if in.PkceRequired != nil {
+		in, out := &in.PkceRequired, &out.PkceRequired
+		*out = new(bool)
 		**out = **in
 	}
 	if in.ProfileMaster != nil {
@@ -321,6 +331,11 @@ func (in *OidcParameters) DeepCopyInto(out *OidcParameters) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.Filter != nil {
+		in, out := &in.Filter, &out.Filter
+		*out = new(string)
+		**out = **in
+	}
 	if in.GroupsAction != nil {
 		in, out := &in.GroupsAction, &out.GroupsAction
 		*out = new(string)
@@ -381,6 +396,11 @@ func (in *OidcParameters) DeepCopyInto(out *OidcParameters) {
 	if in.Name != nil {
 		in, out := &in.Name, &out.Name
 		*out = new(string)
+		**out = **in
+	}
+	if in.PkceRequired != nil {
+		in, out := &in.PkceRequired, &out.PkceRequired
+		*out = new(bool)
 		**out = **in
 	}
 	if in.ProfileMaster != nil {
@@ -640,6 +660,11 @@ func (in *SAMLObservation) DeepCopyInto(out *SAMLObservation) {
 			}
 		}
 	}
+	if in.HonorPersistentNameID != nil {
+		in, out := &in.HonorPersistentNameID, &out.HonorPersistentNameID
+		*out = new(bool)
+		**out = **in
+	}
 	if in.ID != nil {
 		in, out := &in.ID, &out.ID
 		*out = new(string)
@@ -843,6 +868,11 @@ func (in *SAMLParameters) DeepCopyInto(out *SAMLParameters) {
 				**out = **in
 			}
 		}
+	}
+	if in.HonorPersistentNameID != nil {
+		in, out := &in.HonorPersistentNameID, &out.HonorPersistentNameID
+		*out = new(bool)
+		**out = **in
 	}
 	if in.Issuer != nil {
 		in, out := &in.Issuer, &out.Issuer

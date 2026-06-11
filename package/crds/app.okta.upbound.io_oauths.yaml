@@ -74,29 +74,38 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   appSettingsJson:
                     description: Application settings in JSON format
                     type: string
                   authenticationPolicy:
-                    description: Id of this apps authentication policy
+                    description: The ID of the associated app_signon_policy. If this
+                      property is removed from the application, the default sign-on-policy
+                      will be associated with this application. From now on, there
+                      is no need to attach authentication_policy for applications
+                      of type SERVICE
                     type: string
                   autoKeyRotation:
-                    description: Requested key rotation mode.
+                    description: 'Requested key rotation mode. If auto_key_rotation
+                      isn''t specified, the client automatically opts in for Okta''s
+                      key rotation. You can update this property via the API or via
+                      the administrator UI. See: https://developer.okta.com/docs/reference/api/apps/#oauth-credential-object"'
                     type: boolean
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
                     type: boolean
                   clientBasicSecretSecretRef:
-                    description: OAuth client secret key, this can be set when token_endpoint_auth_method
-                      is client_secret_basic.
+                    description: The user provided OAuth client secret key value,
+                      this can be set when token_endpoint_auth_method is client_secret_basic.
+                      This does nothing when `omit_secret is set to true.
                     properties:
                       key:
                         description: The key to select.
@@ -123,10 +132,20 @@ spec:
                   consentMethod:
                     description: '*Early Access Property*. Indicates whether user
                       consent is required or implicit. Valid values: REQUIRED, TRUSTED.
-                      Default value is TRUSTED'
+                      Default value is TRUSTED. Note: Enable `API_ACCESS_MANAGEMENT`,
+                      `API_ACCESS_MANAGEMENT_CONSENT` feature flags in your org to
+                      use this property.'
                     type: string
                   enduserNote:
                     description: Application notes for end users.
+                    type: string
+                  frontchannelLogoutSessionRequired:
+                    description: '*Early Access Property*. Determines whether Okta
+                      sends sid and iss in the logout request.'
+                    type: boolean
+                  frontchannelLogoutUri:
+                    description: '*Early Access Property*. URL where Okta sends the
+                      logout request. Required when participate_slo is true.'
                     type: string
                   grantTypes:
                     description: List of OAuth 2.0 grant types. Conditional validation
@@ -136,8 +155,9 @@ spec:
                       type: string
                     type: array
                   groupsClaim:
-                    description: Groups claim for an OpenID Connect client application
-                      (argument is ignored when API auth is done with OAuth 2.0 credentials)
+                    description: 'Groups claim for an OpenID Connect client application
+                      (DEPRECATED: This field will be removed in a future version.
+                      Use Authorization Server Claims instead).'
                     items:
                       properties:
                         filterType:
@@ -178,6 +198,9 @@ spec:
                       a custom domain URL as the issuer of ID token for this client.'
                     type: string
                   jwks:
+                    description: 'JSON Web Key Set (JWKS) for application. Note: Inline
+                      JWKS may have compatibility issues with v6 SDK. Consider using
+                      jwks_uri instead.'
                     items:
                       properties:
                         e:
@@ -207,7 +230,7 @@ spec:
                     description: URL reference to JWKS
                     type: string
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   loginMode:
                     description: The type of Idp-Initiated login that the client supports,
@@ -222,15 +245,30 @@ spec:
                     description: URI that initiates login.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   logoUri:
                     description: URI that references a logo for the client.
                     type: string
                   omitSecret:
-                    description: This tells the provider not to persist the application's
-                      secret to state. If this is ever changes from true => false
-                      your app will be recreated.
+                    description: This tells the provider not manage the client_secret
+                      value in state. When this is false (the default), it will cause
+                      the auto-generated client_secret to be persisted in the client_secret
+                      attribute in state. This also means that every time an update
+                      to this app is run, this value is also set on the API. If this
+                      changes from false => true, the `client_secret` is dropped from
+                      state and the secret at the time of the apply is what remains.
+                      If this is ever changes from true => false your app will be
+                      recreated, due to the need to regenerate a secret we can store
+                      in state.
+                    type: boolean
+                  participateSlo:
+                    description: '*Early Access Property*. Allows the app to participate
+                      in front-channel Single Logout. Note: You can only enable participate_slo
+                      for web and browser application types. When set to true, frontchannel_logout_uri
+                      must also be provided. Enable `SINGLE_LOGOUT_SUPPORT` feature
+                      flag in your org to use this property.'
                     type: boolean
                   pkceRequired:
                     description: 'Require Proof Key for Code Exchange (PKCE) for additional
@@ -267,15 +305,18 @@ spec:
                       required with grant types refresh_token'
                     type: string
                   responseTypes:
-                    description: List of OAuth 2.0 response type strings.
+                    description: 'List of OAuth 2.0 response type strings. Valid values
+                      are any combination of: `code`, `token`, and `id_token`.'
                     items:
                       type: string
                     type: array
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   tokenEndpointAuthMethod:
-                    description: Requested authentication method for the token endpoint.
+                    description: 'Requested authentication method for the token endpoint,
+                      valid values include:  ''client_secret_basic'', ''client_secret_post'',
+                      ''client_secret_jwt'', ''private_key_jwt'', ''none'', etc.'
                     type: string
                   tosUri:
                     description: URI to web page providing client tos (terms of service).
@@ -284,16 +325,17 @@ spec:
                     description: The type of client application.
                     type: string
                   userNameTemplate:
-                    description: Username template
+                    description: 'Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
-                    description: Push username on update
+                    description: 'Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix
                     type: string
                   userNameTemplateType:
-                    description: Username template type
+                    description: 'Username template type. Default: `BUILT_IN`'
                     type: string
                   wildcardRedirect:
                     description: '*Early Access Property*. Indicates if the client
@@ -503,22 +545,30 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   appSettingsJson:
                     description: Application settings in JSON format
                     type: string
                   authenticationPolicy:
-                    description: Id of this apps authentication policy
+                    description: The ID of the associated app_signon_policy. If this
+                      property is removed from the application, the default sign-on-policy
+                      will be associated with this application. From now on, there
+                      is no need to attach authentication_policy for applications
+                      of type SERVICE
                     type: string
                   autoKeyRotation:
-                    description: Requested key rotation mode.
+                    description: 'Requested key rotation mode. If auto_key_rotation
+                      isn''t specified, the client automatically opts in for Okta''s
+                      key rotation. You can update this property via the API or via
+                      the administrator UI. See: https://developer.okta.com/docs/reference/api/apps/#oauth-credential-object"'
                     type: boolean
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
@@ -534,10 +584,20 @@ spec:
                   consentMethod:
                     description: '*Early Access Property*. Indicates whether user
                       consent is required or implicit. Valid values: REQUIRED, TRUSTED.
-                      Default value is TRUSTED'
+                      Default value is TRUSTED. Note: Enable `API_ACCESS_MANAGEMENT`,
+                      `API_ACCESS_MANAGEMENT_CONSENT` feature flags in your org to
+                      use this property.'
                     type: string
                   enduserNote:
                     description: Application notes for end users.
+                    type: string
+                  frontchannelLogoutSessionRequired:
+                    description: '*Early Access Property*. Determines whether Okta
+                      sends sid and iss in the logout request.'
+                    type: boolean
+                  frontchannelLogoutUri:
+                    description: '*Early Access Property*. URL where Okta sends the
+                      logout request. Required when participate_slo is true.'
                     type: string
                   grantTypes:
                     description: List of OAuth 2.0 grant types. Conditional validation
@@ -547,8 +607,9 @@ spec:
                       type: string
                     type: array
                   groupsClaim:
-                    description: Groups claim for an OpenID Connect client application
-                      (argument is ignored when API auth is done with OAuth 2.0 credentials)
+                    description: 'Groups claim for an OpenID Connect client application
+                      (DEPRECATED: This field will be removed in a future version.
+                      Use Authorization Server Claims instead).'
                     items:
                       properties:
                         filterType:
@@ -590,6 +651,9 @@ spec:
                       a custom domain URL as the issuer of ID token for this client.'
                     type: string
                   jwks:
+                    description: 'JSON Web Key Set (JWKS) for application. Note: Inline
+                      JWKS may have compatibility issues with v6 SDK. Consider using
+                      jwks_uri instead.'
                     items:
                       properties:
                         e:
@@ -616,7 +680,7 @@ spec:
                     description: URL reference to JWKS
                     type: string
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   loginMode:
                     description: The type of Idp-Initiated login that the client supports,
@@ -631,7 +695,8 @@ spec:
                     description: URI that initiates login.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   logoUri:
                     description: URI that references a logo for the client.
@@ -643,9 +708,23 @@ spec:
                     description: Name of the app.
                     type: string
                   omitSecret:
-                    description: This tells the provider not to persist the application's
-                      secret to state. If this is ever changes from true => false
-                      your app will be recreated.
+                    description: This tells the provider not manage the client_secret
+                      value in state. When this is false (the default), it will cause
+                      the auto-generated client_secret to be persisted in the client_secret
+                      attribute in state. This also means that every time an update
+                      to this app is run, this value is also set on the API. If this
+                      changes from false => true, the `client_secret` is dropped from
+                      state and the secret at the time of the apply is what remains.
+                      If this is ever changes from true => false your app will be
+                      recreated, due to the need to regenerate a secret we can store
+                      in state.
+                    type: boolean
+                  participateSlo:
+                    description: '*Early Access Property*. Allows the app to participate
+                      in front-channel Single Logout. Note: You can only enable participate_slo
+                      for web and browser application types. When set to true, frontchannel_logout_uri
+                      must also be provided. Enable `SINGLE_LOGOUT_SUPPORT` feature
+                      flag in your org to use this property.'
                     type: boolean
                   pkceRequired:
                     description: 'Require Proof Key for Code Exchange (PKCE) for additional
@@ -682,7 +761,8 @@ spec:
                       required with grant types refresh_token'
                     type: string
                   responseTypes:
-                    description: List of OAuth 2.0 response type strings.
+                    description: 'List of OAuth 2.0 response type strings. Valid values
+                      are any combination of: `code`, `token`, and `id_token`.'
                     items:
                       type: string
                     type: array
@@ -690,10 +770,12 @@ spec:
                     description: Sign on mode of application.
                     type: string
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   tokenEndpointAuthMethod:
-                    description: Requested authentication method for the token endpoint.
+                    description: 'Requested authentication method for the token endpoint,
+                      valid values include:  ''client_secret_basic'', ''client_secret_post'',
+                      ''client_secret_jwt'', ''private_key_jwt'', ''none'', etc.'
                     type: string
                   tosUri:
                     description: URI to web page providing client tos (terms of service).
@@ -702,16 +784,17 @@ spec:
                     description: The type of client application.
                     type: string
                   userNameTemplate:
-                    description: Username template
+                    description: 'Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
-                    description: Push username on update
+                    description: 'Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix
                     type: string
                   userNameTemplateType:
-                    description: Username template type
+                    description: 'Username template type. Default: `BUILT_IN`'
                     type: string
                   wildcardRedirect:
                     description: '*Early Access Property*. Indicates if the client

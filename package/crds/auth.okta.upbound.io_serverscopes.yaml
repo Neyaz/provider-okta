@@ -144,8 +144,9 @@ spec:
                         type: object
                     type: object
                   consent:
-                    description: EA Feature and thus it is simply ignored if the feature
-                      is off
+                    description: 'Indicates whether a consent dialog is needed for
+                      the scope. It can be set to `REQUIRED` or `IMPLICIT`. Default:
+                      `IMPLICIT`'
                     type: string
                   default:
                     description: A default scope will be returned in an access token
@@ -161,8 +162,8 @@ spec:
                       box
                     type: string
                   metadataPublish:
-                    description: Whether to publish metadata or not, matching API
-                      type despite the fact it could just be a boolean
+                    description: 'Whether to publish metadata or not. It can be set
+                      to `ALL_CLIENTS` or `NO_CLIENTS`. Default: `ALL_CLIENTS`'
                     type: string
                   name:
                     description: Auth server scope name
@@ -369,8 +370,9 @@ spec:
                     description: Auth server ID
                     type: string
                   consent:
-                    description: EA Feature and thus it is simply ignored if the feature
-                      is off
+                    description: 'Indicates whether a consent dialog is needed for
+                      the scope. It can be set to `REQUIRED` or `IMPLICIT`. Default:
+                      `IMPLICIT`'
                     type: string
                   default:
                     description: A default scope will be returned in an access token
@@ -388,8 +390,8 @@ spec:
                   id:
                     type: string
                   metadataPublish:
-                    description: Whether to publish metadata or not, matching API
-                      type despite the fact it could just be a boolean
+                    description: 'Whether to publish metadata or not. It can be set
+                      to `ALL_CLIENTS` or `NO_CLIENTS`. Default: `ALL_CLIENTS`'
                     type: string
                   name:
                     description: Auth server scope name

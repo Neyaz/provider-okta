@@ -14,19 +14,25 @@ import (
 )
 
 type RuleObservation struct {
+
+	// The expression type to use to invoke the rule. The default is `urn:okta:expression:1.0`.
 	ExpressionType *string `json:"expressionType,omitempty" tf:"expression_type,omitempty"`
 
+	// The expression value.
 	ExpressionValue *string `json:"expressionValue,omitempty" tf:"expression_value,omitempty"`
 
+	// The list of group ids to assign the users to.
 	GroupAssignments []*string `json:"groupAssignments,omitempty" tf:"group_assignments,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// The name of the Group Rule (min character 1; max characters 50).
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Remove users added by this rule from the assigned group after deleting this resource
+	// Remove users added by this rule from the assigned group after deleting this resource. Default is `false`
 	RemoveAssignedUsers *bool `json:"removeAssignedUsers,omitempty" tf:"remove_assigned_users,omitempty"`
 
+	// Default to `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// The list of user IDs that would be excluded when rules are processed
@@ -35,12 +41,15 @@ type RuleObservation struct {
 
 type RuleParameters struct {
 
+	// The expression type to use to invoke the rule. The default is `urn:okta:expression:1.0`.
 	// +kubebuilder:validation:Optional
 	ExpressionType *string `json:"expressionType,omitempty" tf:"expression_type,omitempty"`
 
+	// The expression value.
 	// +kubebuilder:validation:Optional
 	ExpressionValue *string `json:"expressionValue,omitempty" tf:"expression_value,omitempty"`
 
+	// The list of group ids to assign the users to.
 	// +crossplane:generate:reference:type=github.com/healthcarecom/provider-okta/apis/group/v1alpha1.Group
 	// +crossplane:generate:reference:extractor=github.com/healthcarecom/provider-okta/apis/group/v1alpha1.GroupID()
 	// +kubebuilder:validation:Optional
@@ -54,13 +63,15 @@ type RuleParameters struct {
 	// +kubebuilder:validation:Optional
 	GroupAssignmentsSelector *v1.Selector `json:"groupAssignmentsSelector,omitempty" tf:"-"`
 
+	// The name of the Group Rule (min character 1; max characters 50).
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Remove users added by this rule from the assigned group after deleting this resource
+	// Remove users added by this rule from the assigned group after deleting this resource. Default is `false`
 	// +kubebuilder:validation:Optional
 	RemoveAssignedUsers *bool `json:"removeAssignedUsers,omitempty" tf:"remove_assigned_users,omitempty"`
 
+	// Default to `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 

@@ -18,7 +18,7 @@ type ServerClaimObservation struct {
 	// Specifies whether to include claims in token, by default it is set to `true`.
 	AlwaysIncludeInToken *bool `json:"alwaysIncludeInToken,omitempty" tf:"always_include_in_token,omitempty"`
 
-	// Auth server ID
+	// ID of the authorization server.
 	AuthServerID *string `json:"authServerId,omitempty" tf:"auth_server_id,omitempty"`
 
 	// Specifies whether the claim is for an access token `RESOURCE` or ID token `IDENTITY`.
@@ -29,12 +29,13 @@ type ServerClaimObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Auth server claim name
+	// The name of the claim.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Auth server claim list of scopes
+	// The list of scopes the auth server claim is tied to.
 	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
 
+	// Default to `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// The value of the claim.
@@ -50,7 +51,7 @@ type ServerClaimParameters struct {
 	// +kubebuilder:validation:Optional
 	AlwaysIncludeInToken *bool `json:"alwaysIncludeInToken,omitempty" tf:"always_include_in_token,omitempty"`
 
-	// Auth server ID
+	// ID of the authorization server.
 	// +crossplane:generate:reference:type=github.com/healthcarecom/provider-okta/apis/auth/v1alpha1.Server
 	// +crossplane:generate:reference:extractor=github.com/healthcarecom/provider-okta/apis/auth/v1alpha1.AuthServerID()
 	// +kubebuilder:validation:Optional
@@ -72,14 +73,15 @@ type ServerClaimParameters struct {
 	// +kubebuilder:validation:Optional
 	GroupFilterType *string `json:"groupFilterType,omitempty" tf:"group_filter_type,omitempty"`
 
-	// Auth server claim name
+	// The name of the claim.
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// Auth server claim list of scopes
+	// The list of scopes the auth server claim is tied to.
 	// +kubebuilder:validation:Optional
 	Scopes []*string `json:"scopes,omitempty" tf:"scopes,omitempty"`
 
+	// Default to `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 

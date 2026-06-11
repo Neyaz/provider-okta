@@ -100,10 +100,10 @@ spec:
                     description: User employee number
                     type: string
                   expirePasswordOnCreate:
-                    description: If set to `true`, the user will have to change the
+                    description: 'If set to `true`, the user will have to change the
                       password at the next login. This property will be used when
                       user is being created and works only when `password` field is
-                      set
+                      set. Default: `false`'
                     type: boolean
                   firstName:
                     description: User first name
@@ -140,7 +140,9 @@ spec:
                     type: string
                   oldPasswordSecretRef:
                     description: Old User Password. Should be only set in case the
-                      password was not changed using the provider
+                      password was not changed using the provider. fter successful
+                      password change this field should be removed and `password`
+                      field should be used for further changes.
                     properties:
                       key:
                         description: The key to select.
@@ -195,9 +197,13 @@ spec:
                       type: object
                     type: array
                   passwordInlineHook:
-                    description: When specified, the Password Inline Hook is triggered
-                      to handle verification of the end user's password the first
-                      time the user tries to sign in
+                    description: Specifies that a Password Import Inline Hook should
+                      be triggered to handle verification of the user's password the
+                      first time the user logs in. This allows an existing password
+                      to be imported into Okta directly from some other store. When
+                      updating a user with a password hook the user must be in the
+                      `STAGED` status. The `password` field should not be specified
+                      when using Password Import Inline Hook.
                     type: string
                   passwordSecretRef:
                     description: User Password
@@ -227,6 +233,9 @@ spec:
                     type: string
                   profileUrl:
                     description: User online profile (web page)
+                    type: string
+                  realmId:
+                    description: The Realm ID to associate the user with
                     type: string
                   recoveryAnswerSecretRef:
                     description: User Password Recovery Answer
@@ -259,8 +268,8 @@ spec:
                     description: User state or region
                     type: string
                   status:
-                    description: The status of the User in Okta - remove to set user
-                      back to active/provisioned
+                    description: 'User profile property. Valid values are `ACTIVE`,
+                      `DEPROVISIONED`, `STAGED`, `SUSPENDED`. Default: `ACTIVE`'
                     type: string
                   streetAddress:
                     description: User street address
@@ -511,10 +520,10 @@ spec:
                     description: User employee number
                     type: string
                   expirePasswordOnCreate:
-                    description: If set to `true`, the user will have to change the
+                    description: 'If set to `true`, the user will have to change the
                       password at the next login. This property will be used when
                       user is being created and works only when `password` field is
-                      set
+                      set. Default: `false`'
                     type: boolean
                   firstName:
                     description: User first name
@@ -587,9 +596,13 @@ spec:
                       type: object
                     type: array
                   passwordInlineHook:
-                    description: When specified, the Password Inline Hook is triggered
-                      to handle verification of the end user's password the first
-                      time the user tries to sign in
+                    description: Specifies that a Password Import Inline Hook should
+                      be triggered to handle verification of the user's password the
+                      first time the user logs in. This allows an existing password
+                      to be imported into Okta directly from some other store. When
+                      updating a user with a password hook the user must be in the
+                      `STAGED` status. The `password` field should not be specified
+                      when using Password Import Inline Hook.
                     type: string
                   postalAddress:
                     description: User mailing address
@@ -606,6 +619,9 @@ spec:
                   rawStatus:
                     description: The raw status of the User in Okta - (status is mapped)
                     type: string
+                  realmId:
+                    description: The Realm ID to associate the user with
+                    type: string
                   recoveryQuestion:
                     description: User Password Recovery Question
                     type: string
@@ -620,8 +636,8 @@ spec:
                     description: User state or region
                     type: string
                   status:
-                    description: The status of the User in Okta - remove to set user
-                      back to active/provisioned
+                    description: 'User profile property. Valid values are `ACTIVE`,
+                      `DEPROVISIONED`, `STAGED`, `SUSPENDED`. Default: `ACTIVE`'
                     type: string
                   streetAddress:
                     description: User street address

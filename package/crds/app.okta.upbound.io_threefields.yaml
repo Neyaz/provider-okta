@@ -74,13 +74,14 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
@@ -89,7 +90,9 @@ spec:
                     description: Login button field CSS selector
                     type: string
                   credentialsScheme:
-                    description: Application credentials scheme
+                    description: 'Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`,
+                      `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`,
+                      or `SHARED_USERNAME_AND_PASSWORD`'
                     type: string
                   enduserNote:
                     description: Application notes for end users.
@@ -107,16 +110,19 @@ spec:
                     description: Do not display application icon to users
                     type: boolean
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   passwordSelector:
                     description: Login password field CSS selector
                     type: string
                   revealPassword:
-                    description: Allow user to reveal password
+                    description: Allow user to reveal password. It can not be set
+                      to `true` if `credentials_scheme` is `ADMIN_SETS_CREDENTIALS`,
+                      `SHARED_USERNAME_AND_PASSWORD` or `EXTERNAL_PASSWORD_SYNC`.
                     type: boolean
                   sharedPassword:
                     description: Shared password, required for certain schemes.
@@ -125,7 +131,7 @@ spec:
                     description: Shared username, required for certain schemes.
                     type: string
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
                     description: Login URL
@@ -135,16 +141,17 @@ spec:
                       regex
                     type: string
                   userNameTemplate:
-                    description: Username template
+                    description: 'Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
-                    description: Push username on update
+                    description: 'Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix
                     type: string
                   userNameTemplateType:
-                    description: Username template type
+                    description: 'Username template type. Default: `BUILT_IN`'
                     type: string
                   usernameSelector:
                     description: Login username field CSS selector
@@ -363,13 +370,14 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
@@ -378,7 +386,9 @@ spec:
                     description: Login button field CSS selector
                     type: string
                   credentialsScheme:
-                    description: Application credentials scheme
+                    description: 'Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`,
+                      `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`,
+                      or `SHARED_USERNAME_AND_PASSWORD`'
                     type: string
                   enduserNote:
                     description: Application notes for end users.
@@ -398,10 +408,11 @@ spec:
                   id:
                     type: string
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   logoUrl:
                     description: URL of the application's logo
@@ -413,7 +424,9 @@ spec:
                     description: Login password field CSS selector
                     type: string
                   revealPassword:
-                    description: Allow user to reveal password
+                    description: Allow user to reveal password. It can not be set
+                      to `true` if `credentials_scheme` is `ADMIN_SETS_CREDENTIALS`,
+                      `SHARED_USERNAME_AND_PASSWORD` or `EXTERNAL_PASSWORD_SYNC`.
                     type: boolean
                   sharedPassword:
                     description: Shared password, required for certain schemes.
@@ -425,7 +438,7 @@ spec:
                     description: Sign on mode of application.
                     type: string
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
                     description: Login URL
@@ -435,16 +448,17 @@ spec:
                       regex
                     type: string
                   userNameTemplate:
-                    description: Username template
+                    description: 'Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
-                    description: Push username on update
+                    description: 'Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix
                     type: string
                   userNameTemplateType:
-                    description: Username template type
+                    description: 'Username template type. Default: `BUILT_IN`'
                     type: string
                   usernameSelector:
                     description: Login username field CSS selector

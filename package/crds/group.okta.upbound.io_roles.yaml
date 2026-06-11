@@ -69,7 +69,9 @@ spec:
                 properties:
                   disableNotifications:
                     description: When this setting is enabled, the admins won't receive
-                      any of the default Okta administrator emails
+                      any of the default Okta administrator emails. These admins also
+                      won't have access to contact Okta Support and open support cases
+                      on behalf of your org.
                     type: boolean
                   groupId:
                     description: ID of group to attach admin roles to
@@ -147,16 +149,33 @@ spec:
                             type: string
                         type: object
                     type: object
+                  resourceSetId:
+                    description: Resource Set ID. Required for role_type = `CUSTOM`
+                    type: string
+                  roleId:
+                    description: Role ID. Required for role_type = `CUSTOM`
+                    type: string
                   roleType:
-                    description: Type of Role to assign
+                    description: 'Admin role assigned to the group. It can be any
+                      one of the following values: "API_ADMIN", "APP_ADMIN", "CUSTOM",
+                      "GROUP_MEMBERSHIP_ADMIN", "HELP_DESK_ADMIN", "MOBILE_ADMIN",
+                      "ORG_ADMIN", "READ_ONLY_ADMIN", "REPORT_ADMIN", "SUPER_ADMIN",
+                      "USER_ADMIN" . See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles).
+                      - "USER_ADMIN" is the Group Administrator.'
                     type: string
                   targetAppList:
-                    description: List of apps ids for the targets of the admin role.
+                    description: A list of app names (name represents set of app instances,
+                      like 'salesforce' or 'facebook'), or a combination of app name
+                      and app instance ID (like 'facebook.0oapsqQ6dv19pqyEo0g3') you
+                      would like as the targets of the admin role. - Only supported
+                      when used with the role type `APP_ADMIN`.
                     items:
                       type: string
                     type: array
                   targetGroupList:
-                    description: List of groups ids for the targets of the admin role.
+                    description: 'A list of group IDs you would like as the targets
+                      of the admin role. - Only supported when used with the role
+                      types: `GROUP_MEMBERSHIP_ADMIN`, `HELP_DESK_ADMIN`, or `USER_ADMIN`.'
                     items:
                       type: string
                     type: array
@@ -357,23 +376,42 @@ spec:
                 properties:
                   disableNotifications:
                     description: When this setting is enabled, the admins won't receive
-                      any of the default Okta administrator emails
+                      any of the default Okta administrator emails. These admins also
+                      won't have access to contact Okta Support and open support cases
+                      on behalf of your org.
                     type: boolean
                   groupId:
                     description: ID of group to attach admin roles to
                     type: string
                   id:
                     type: string
+                  resourceSetId:
+                    description: Resource Set ID. Required for role_type = `CUSTOM`
+                    type: string
+                  roleId:
+                    description: Role ID. Required for role_type = `CUSTOM`
+                    type: string
                   roleType:
-                    description: Type of Role to assign
+                    description: 'Admin role assigned to the group. It can be any
+                      one of the following values: "API_ADMIN", "APP_ADMIN", "CUSTOM",
+                      "GROUP_MEMBERSHIP_ADMIN", "HELP_DESK_ADMIN", "MOBILE_ADMIN",
+                      "ORG_ADMIN", "READ_ONLY_ADMIN", "REPORT_ADMIN", "SUPER_ADMIN",
+                      "USER_ADMIN" . See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles).
+                      - "USER_ADMIN" is the Group Administrator.'
                     type: string
                   targetAppList:
-                    description: List of apps ids for the targets of the admin role.
+                    description: A list of app names (name represents set of app instances,
+                      like 'salesforce' or 'facebook'), or a combination of app name
+                      and app instance ID (like 'facebook.0oapsqQ6dv19pqyEo0g3') you
+                      would like as the targets of the admin role. - Only supported
+                      when used with the role type `APP_ADMIN`.
                     items:
                       type: string
                     type: array
                   targetGroupList:
-                    description: List of groups ids for the targets of the admin role.
+                    description: 'A list of group IDs you would like as the targets
+                      of the admin role. - Only supported when used with the role
+                      types: `GROUP_MEMBERSHIP_ADMIN`, `HELP_DESK_ADMIN`, or `USER_ADMIN`.'
                     items:
                       type: string
                     type: array

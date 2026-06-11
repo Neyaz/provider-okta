@@ -76,13 +76,28 @@ spec:
                     type: string
                   accessibilitySelfService:
                     description: 'Enable self-service. Default is: false. Enable self
-                      service'
+                      service. Default is `false`'
                     type: boolean
                   acsEndpoints:
                     description: An array of ACS endpoints. You can configure a maximum
-                      of 100 endpoints. List of ACS endpoints for this SAML application
+                      of 100 endpoints. An array of ACS endpoints. You can configure
+                      a maximum of 100 endpoints.
                     items:
                       type: string
+                    type: array
+                  acsEndpointsIndices:
+                    description: ACS endpoints with indices, as a set of maps with
+                      `url` and `index` keys.
+                    items:
+                      properties:
+                        index:
+                          type: number
+                        url:
+                          type: string
+                      required:
+                      - index
+                      - url
+                      type: object
                     type: array
                   adminNote:
                     description: Application notes for admins. Application notes for
@@ -91,7 +106,8 @@ spec:
                   appLinksJson:
                     description: Displays specific appLinks for the app. The value
                       for each application link should be boolean. Displays specific
-                      appLinks for the app
+                      appLinks for the app. The value for each application link should
+                      be boolean.
                     type: string
                   appSettingsJson:
                     description: Application settings in JSON format. Application
@@ -108,7 +124,8 @@ spec:
                         filterType:
                           description: 'Type of group attribute filter. Valid values
                             are: "STARTS_WITH", "EQUALS", "CONTAINS", or "REGEX" Type
-                            of group attribute filter'
+                            of group attribute filter. Valid values are: `STARTS_WITH`,
+                            `EQUALS`, `CONTAINS`, or `REGEX`'
                           type: string
                         filterValue:
                           description: Filter value to use. Filter value to use
@@ -121,7 +138,9 @@ spec:
                           description: The attribute namespace. It can be set to "urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified",
                             "urn:oasis:names:tc:SAML:2.0:attrname-format:uri", or
                             "urn:oasis:names:tc:SAML:2.0:attrname-format:basic". The
-                            name format of the attribute
+                            attribute namespace. It can be set to `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`,
+                            `urn:oasis:names:tc:SAML:2.0:attrname-format:uri`, or
+                            `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`
                           type: string
                         type:
                           description: 'The type of attribute statement value. Valid
@@ -143,8 +162,9 @@ spec:
                   authenticationPolicy:
                     description: The ID of the associated app_signon_policy. If this
                       property is removed from the application the default sign-on-policy
-                      will be associated with this application. Id of this apps authentication
-                      policy
+                      will be associated with this application. The ID of the associated
+                      `app_signon_policy`. If this property is removed from the application
+                      the `default` sign-on-policy will be associated with this application.y
                     type: string
                   authnContextClassRef:
                     description: Identifies the SAML authentication context class
@@ -154,7 +174,7 @@ spec:
                     type: string
                   autoSubmitToolbar:
                     description: 'Display auto submit toolbar. Default is: false Display
-                      auto submit toolbar'
+                      auto submit toolbar. Default is: `false`'
                     type: boolean
                   defaultRelayState:
                     description: Identifies a specific application resource in an
@@ -187,7 +207,7 @@ spec:
                   honorForceAuthn:
                     description: 'Prompt user to re-authenticate if SP asks for it.
                       Default is: false Prompt user to re-authenticate if SP asks
-                      for it'
+                      for it. Default is: `false`'
                     type: boolean
                   idpIssuer:
                     description: SAML issuer ID. SAML issuer ID
@@ -204,25 +224,30 @@ spec:
                     description: Certificate name. This modulates the rotation of
                       keys. New name == new key. Required to be set with key_years_valid.
                       Certificate name. This modulates the rotation of keys. New name
-                      == new key.
+                      == new key. Required to be set with `key_years_valid`
                     type: string
                   keyYearsValid:
                     description: Number of years the certificate is valid (2 - 10
-                      years). Number of years the certificate is valid.
+                      years). Number of years the certificate is valid (2 - 10 years).
                     type: number
                   label:
-                    description: label of application. Pretty name of app.
+                    description: label of application. The Application's display name.
                     type: string
                   logo:
                     description: Local file path to the logo. The file must be in
-                      PNG, JPG, or GIF format, and less than 1 MB in size. Local path
-                      to logo of the application.
+                      PNG, JPG, or GIF format, and less than 1 MB in size. Local file
+                      path to the logo. The file must be in PNG, JPG, or GIF format,
+                      and less than 1 MB in size.
                     type: string
                   preconfiguredApp:
                     description: 'name of application from the Okta Integration Network,
                       if not included a custom app will be created.  If not provided
-                      the following arguments are required: Name of preexisting SAML
-                      application. For instance ''slack'''
+                      the following arguments are required: Name of application from
+                      the Okta Integration Network. For instance ''slack''. If not
+                      included a custom app will be created.  If not provided the
+                      following arguments are required: ''sso_url'' ''recipient''
+                      ''destination'' ''audience'' ''subject_name_id_template'' ''subject_name_id_format''
+                      ''signature_algorithm'' ''digest_algorithm'' ''authn_context_class_ref'''
                     type: string
                   recipient:
                     description: The location where the app may present the SAML assertion.
@@ -243,11 +268,12 @@ spec:
                   samlVersion:
                     description: 'SAML version for the app''s sign-on mode. Valid
                       values are: "2.0" or "1.1". Default is "2.0". SAML version for
-                      the app''s sign-on mode'
+                      the app''s sign-on mode. Valid values are: `2.0` or `1.1`. Default
+                      is `2.0`'
                     type: string
                   signatureAlgorithm:
                     description: Signature algorithm used ot digitally sign the assertion
-                      and response. Signature algorithm used ot digitally sign the
+                      and response. Signature algorithm used to digitally sign the
                       assertion and response
                     type: string
                   singleLogoutCertificate:
@@ -255,7 +281,9 @@ spec:
                       uses to sign Single Logout requests.  Note: should be provided
                       without -----BEGIN CERTIFICATE----- and -----END CERTIFICATE-----,
                       see official documentation. x509 encoded certificate that the
-                      Service Provider uses to sign Single Logout requests'
+                      Service Provider uses to sign Single Logout requests. Note:
+                      should be provided without `-----BEGIN CERTIFICATE-----` and
+                      `-----END CERTIFICATE-----`, see [official documentation](https://developer.okta.com/docs/reference/api/apps/#service-provider-certificate).'
                     type: string
                   singleLogoutIssuer:
                     description: The issuer of the Service Provider that generates
@@ -273,7 +301,8 @@ spec:
                     description: Single Sign-on Url. Single Sign On URL
                     type: string
                   status:
-                    description: status of application. Status of application.
+                    description: status of application. Status of application. By
+                      default, it is `ACTIVE`
                     type: string
                   subjectNameIdFormat:
                     description: Identifies the SAML processing rules. Identifies
@@ -286,18 +315,19 @@ spec:
                     type: string
                   userNameTemplate:
                     description: 'Username template. Default is: "${source.login}"
-                      Username template'
+                      Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
                     description: 'Push username on update. Valid values: "PUSH" and
-                      "DONT_PUSH". Push username on update'
+                      "DONT_PUSH". Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix. Username template suffix
                     type: string
                   userNameTemplateType:
                     description: 'Username template type. Default is: "BUILT_IN".
-                      Username template type'
+                      Username template type. Default: `BUILT_IN`'
                     type: string
                 type: object
               managementPolicy:
@@ -503,13 +533,25 @@ spec:
                     type: string
                   accessibilitySelfService:
                     description: 'Enable self-service. Default is: false. Enable self
-                      service'
+                      service. Default is `false`'
                     type: boolean
                   acsEndpoints:
                     description: An array of ACS endpoints. You can configure a maximum
-                      of 100 endpoints. List of ACS endpoints for this SAML application
+                      of 100 endpoints. An array of ACS endpoints. You can configure
+                      a maximum of 100 endpoints.
                     items:
                       type: string
+                    type: array
+                  acsEndpointsIndices:
+                    description: ACS endpoints with indices, as a set of maps with
+                      `url` and `index` keys.
+                    items:
+                      properties:
+                        index:
+                          type: number
+                        url:
+                          type: string
+                      type: object
                     type: array
                   adminNote:
                     description: Application notes for admins. Application notes for
@@ -518,7 +560,8 @@ spec:
                   appLinksJson:
                     description: Displays specific appLinks for the app. The value
                       for each application link should be boolean. Displays specific
-                      appLinks for the app
+                      appLinks for the app. The value for each application link should
+                      be boolean.
                     type: string
                   appSettingsJson:
                     description: Application settings in JSON format. Application
@@ -535,7 +578,8 @@ spec:
                         filterType:
                           description: 'Type of group attribute filter. Valid values
                             are: "STARTS_WITH", "EQUALS", "CONTAINS", or "REGEX" Type
-                            of group attribute filter'
+                            of group attribute filter. Valid values are: `STARTS_WITH`,
+                            `EQUALS`, `CONTAINS`, or `REGEX`'
                           type: string
                         filterValue:
                           description: Filter value to use. Filter value to use
@@ -548,7 +592,9 @@ spec:
                           description: The attribute namespace. It can be set to "urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified",
                             "urn:oasis:names:tc:SAML:2.0:attrname-format:uri", or
                             "urn:oasis:names:tc:SAML:2.0:attrname-format:basic". The
-                            name format of the attribute
+                            attribute namespace. It can be set to `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`,
+                            `urn:oasis:names:tc:SAML:2.0:attrname-format:uri`, or
+                            `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`
                           type: string
                         type:
                           description: 'The type of attribute statement value. Valid
@@ -568,8 +614,9 @@ spec:
                   authenticationPolicy:
                     description: The ID of the associated app_signon_policy. If this
                       property is removed from the application the default sign-on-policy
-                      will be associated with this application. Id of this apps authentication
-                      policy
+                      will be associated with this application. The ID of the associated
+                      `app_signon_policy`. If this property is removed from the application
+                      the `default` sign-on-policy will be associated with this application.y
                     type: string
                   authnContextClassRef:
                     description: Identifies the SAML authentication context class
@@ -579,7 +626,7 @@ spec:
                     type: string
                   autoSubmitToolbar:
                     description: 'Display auto submit toolbar. Default is: false Display
-                      auto submit toolbar'
+                      auto submit toolbar. Default is: `false`'
                     type: boolean
                   certificate:
                     description: The raw signing certificate. cert from SAML XML metadata
@@ -635,7 +682,7 @@ spec:
                   honorForceAuthn:
                     description: 'Prompt user to re-authenticate if SP asks for it.
                       Default is: false Prompt user to re-authenticate if SP asks
-                      for it'
+                      for it. Default is: `false`'
                     type: boolean
                   httpPostBinding:
                     description: urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Post location
@@ -668,11 +715,11 @@ spec:
                     description: Certificate name. This modulates the rotation of
                       keys. New name == new key. Required to be set with key_years_valid.
                       Certificate name. This modulates the rotation of keys. New name
-                      == new key.
+                      == new key. Required to be set with `key_years_valid`
                     type: string
                   keyYearsValid:
                     description: Number of years the certificate is valid (2 - 10
-                      years). Number of years the certificate is valid.
+                      years). Number of years the certificate is valid (2 - 10 years).
                     type: number
                   keys:
                     description: 'An array of all key credentials for the application.
@@ -715,12 +762,13 @@ spec:
                       type: object
                     type: array
                   label:
-                    description: label of application. Pretty name of app.
+                    description: label of application. The Application's display name.
                     type: string
                   logo:
                     description: Local file path to the logo. The file must be in
-                      PNG, JPG, or GIF format, and less than 1 MB in size. Local path
-                      to logo of the application.
+                      PNG, JPG, or GIF format, and less than 1 MB in size. Local file
+                      path to the logo. The file must be in PNG, JPG, or GIF format,
+                      and less than 1 MB in size.
                     type: string
                   logoUrl:
                     description: Direct link of application logo. URL of the application's
@@ -739,8 +787,12 @@ spec:
                   preconfiguredApp:
                     description: 'name of application from the Okta Integration Network,
                       if not included a custom app will be created.  If not provided
-                      the following arguments are required: Name of preexisting SAML
-                      application. For instance ''slack'''
+                      the following arguments are required: Name of application from
+                      the Okta Integration Network. For instance ''slack''. If not
+                      included a custom app will be created.  If not provided the
+                      following arguments are required: ''sso_url'' ''recipient''
+                      ''destination'' ''audience'' ''subject_name_id_template'' ''subject_name_id_format''
+                      ''signature_algorithm'' ''digest_algorithm'' ''authn_context_class_ref'''
                     type: string
                   recipient:
                     description: The location where the app may present the SAML assertion.
@@ -761,14 +813,15 @@ spec:
                   samlVersion:
                     description: 'SAML version for the app''s sign-on mode. Valid
                       values are: "2.0" or "1.1". Default is "2.0". SAML version for
-                      the app''s sign-on mode'
+                      the app''s sign-on mode. Valid values are: `2.0` or `1.1`. Default
+                      is `2.0`'
                     type: string
                   signOnMode:
                     description: Sign-on mode of application. Sign on mode of application.
                     type: string
                   signatureAlgorithm:
                     description: Signature algorithm used ot digitally sign the assertion
-                      and response. Signature algorithm used ot digitally sign the
+                      and response. Signature algorithm used to digitally sign the
                       assertion and response
                     type: string
                   singleLogoutCertificate:
@@ -776,7 +829,9 @@ spec:
                       uses to sign Single Logout requests.  Note: should be provided
                       without -----BEGIN CERTIFICATE----- and -----END CERTIFICATE-----,
                       see official documentation. x509 encoded certificate that the
-                      Service Provider uses to sign Single Logout requests'
+                      Service Provider uses to sign Single Logout requests. Note:
+                      should be provided without `-----BEGIN CERTIFICATE-----` and
+                      `-----END CERTIFICATE-----`, see [official documentation](https://developer.okta.com/docs/reference/api/apps/#service-provider-certificate).'
                     type: string
                   singleLogoutIssuer:
                     description: The issuer of the Service Provider that generates
@@ -794,7 +849,8 @@ spec:
                     description: Single Sign-on Url. Single Sign On URL
                     type: string
                   status:
-                    description: status of application. Status of application.
+                    description: status of application. Status of application. By
+                      default, it is `ACTIVE`
                     type: string
                   subjectNameIdFormat:
                     description: Identifies the SAML processing rules. Identifies
@@ -807,18 +863,19 @@ spec:
                     type: string
                   userNameTemplate:
                     description: 'Username template. Default is: "${source.login}"
-                      Username template'
+                      Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
                     description: 'Push username on update. Valid values: "PUSH" and
-                      "DONT_PUSH". Push username on update'
+                      "DONT_PUSH". Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix. Username template suffix
                     type: string
                   userNameTemplateType:
                     description: 'Username template type. Default is: "BUILT_IN".
-                      Username template type'
+                      Username template type. Default: `BUILT_IN`'
                     type: string
                 type: object
               conditions:

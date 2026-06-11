@@ -74,16 +74,19 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   authenticationPolicy:
-                    description: Id of this apps authentication policy
+                    description: The ID of the associated app_signon_policy. If this
+                      property is removed from the application the default sign-on-policy
+                      will be associated with this application.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
@@ -98,19 +101,21 @@ spec:
                     description: Do not display application icon to users
                     type: boolean
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   requestIntegration:
                     description: Would you like Okta to add an integration for this
                       app?
                     type: boolean
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
+                    description: The URL of the bookmark.
                     type: string
                 type: object
               managementPolicy:
@@ -316,16 +321,19 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   authenticationPolicy:
-                    description: Id of this apps authentication policy
+                    description: The ID of the associated app_signon_policy. If this
+                      property is removed from the application the default sign-on-policy
+                      will be associated with this application.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
@@ -342,10 +350,11 @@ spec:
                   id:
                     type: string
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   logoUrl:
                     description: URL of the application's logo
@@ -361,9 +370,10 @@ spec:
                     description: Sign on mode of application.
                     type: string
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
+                    description: The URL of the bookmark.
                     type: string
                 type: object
               conditions:

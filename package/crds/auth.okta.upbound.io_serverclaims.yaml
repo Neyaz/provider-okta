@@ -72,7 +72,7 @@ spec:
                       default it is set to `true`.
                     type: boolean
                   authServerId:
-                    description: Auth server ID
+                    description: ID of the authorization server.
                     type: string
                   authServerIdRef:
                     description: Reference to a Server in auth to populate authServerId.
@@ -157,14 +157,16 @@ spec:
                       `EQUALS`, `CONTAINS`, `REGEX`.
                     type: string
                   name:
-                    description: Auth server claim name
+                    description: The name of the claim.
                     type: string
                   scopes:
-                    description: Auth server claim list of scopes
+                    description: The list of scopes the auth server claim is tied
+                      to.
                     items:
                       type: string
                     type: array
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   value:
                     description: The value of the claim.
@@ -377,7 +379,7 @@ spec:
                       default it is set to `true`.
                     type: boolean
                   authServerId:
-                    description: Auth server ID
+                    description: ID of the authorization server.
                     type: string
                   claimType:
                     description: Specifies whether the claim is for an access token
@@ -391,14 +393,16 @@ spec:
                   id:
                     type: string
                   name:
-                    description: Auth server claim name
+                    description: The name of the claim.
                     type: string
                   scopes:
-                    description: Auth server claim list of scopes
+                    description: The list of scopes the auth server claim is tied
+                      to.
                     items:
                       type: string
                     type: array
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   value:
                     description: The value of the claim.

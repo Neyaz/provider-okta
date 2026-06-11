@@ -16,31 +16,31 @@ import (
 type BehaviorObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Determines the method and level of detail used to evaluate the behavior.
+	// Determines the method and level of detail used to evaluate the behavior. Required for `ANOMALOUS_LOCATION` behavior type. Can be set to `LAT_LONG`, `CITY`, `COUNTRY` or `SUBDIVISION`.
 	LocationGranularityType *string `json:"locationGranularityType,omitempty" tf:"location_granularity_type,omitempty"`
 
 	// Name of the behavior
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// The number of recent authentications used to evaluate the behavior.
+	// The number of recent authentications used to evaluate the behavior. Required for `ANOMALOUS_LOCATION`, `ANOMALOUS_DEVICE` and `ANOMALOUS_IP` behavior types.
 	NumberOfAuthentications *float64 `json:"numberOfAuthentications,omitempty" tf:"number_of_authentications,omitempty"`
 
-	// Radius from location (in kilometers)
+	// Radius from location (in kilometers). Should be at least 5. Required when `location_granularity_type` is set to `LAT_LONG`.
 	RadiusFromLocation *float64 `json:"radiusFromLocation,omitempty" tf:"radius_from_location,omitempty"`
 
-	// Behavior status: ACTIVE or INACTIVE.
+	// Behavior status: ACTIVE or INACTIVE. Default: `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// Behavior type
+	// Type of the behavior. Can be set to `ANOMALOUS_LOCATION`, `ANOMALOUS_DEVICE`, `ANOMALOUS_IP` or `VELOCITY`. Resource will be recreated when the type changes.e
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// Velocity (in kilometers per hour).
+	// Velocity (in kilometers per hour). Should be at least 1. Required for `VELOCITY` behavior
 	Velocity *float64 `json:"velocity,omitempty" tf:"velocity,omitempty"`
 }
 
 type BehaviorParameters struct {
 
-	// Determines the method and level of detail used to evaluate the behavior.
+	// Determines the method and level of detail used to evaluate the behavior. Required for `ANOMALOUS_LOCATION` behavior type. Can be set to `LAT_LONG`, `CITY`, `COUNTRY` or `SUBDIVISION`.
 	// +kubebuilder:validation:Optional
 	LocationGranularityType *string `json:"locationGranularityType,omitempty" tf:"location_granularity_type,omitempty"`
 
@@ -48,23 +48,23 @@ type BehaviorParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// The number of recent authentications used to evaluate the behavior.
+	// The number of recent authentications used to evaluate the behavior. Required for `ANOMALOUS_LOCATION`, `ANOMALOUS_DEVICE` and `ANOMALOUS_IP` behavior types.
 	// +kubebuilder:validation:Optional
 	NumberOfAuthentications *float64 `json:"numberOfAuthentications,omitempty" tf:"number_of_authentications,omitempty"`
 
-	// Radius from location (in kilometers)
+	// Radius from location (in kilometers). Should be at least 5. Required when `location_granularity_type` is set to `LAT_LONG`.
 	// +kubebuilder:validation:Optional
 	RadiusFromLocation *float64 `json:"radiusFromLocation,omitempty" tf:"radius_from_location,omitempty"`
 
-	// Behavior status: ACTIVE or INACTIVE.
+	// Behavior status: ACTIVE or INACTIVE. Default: `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// Behavior type
+	// Type of the behavior. Can be set to `ANOMALOUS_LOCATION`, `ANOMALOUS_DEVICE`, `ANOMALOUS_IP` or `VELOCITY`. Resource will be recreated when the type changes.e
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// Velocity (in kilometers per hour).
+	// Velocity (in kilometers per hour). Should be at least 1. Required for `VELOCITY` behavior
 	// +kubebuilder:validation:Optional
 	Velocity *float64 `json:"velocity,omitempty" tf:"velocity,omitempty"`
 }

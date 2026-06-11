@@ -74,13 +74,14 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
@@ -101,10 +102,11 @@ spec:
                     description: Do not display application icon to users
                     type: boolean
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   passwordField:
                     description: Login password field
@@ -117,7 +119,7 @@ spec:
                       page, then enter that URL here
                     type: string
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
                     description: Login URL
@@ -127,16 +129,17 @@ spec:
                       regex
                     type: string
                   userNameTemplate:
-                    description: Username template
+                    description: 'Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
-                    description: Push username on update
+                    description: 'Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix
                     type: string
                   userNameTemplateType:
-                    description: Username template type
+                    description: 'Username template type. Default: `BUILT_IN`'
                     type: string
                   usernameField:
                     description: Login username field
@@ -343,13 +346,14 @@ spec:
                     description: Custom login page URL
                     type: string
                   accessibilitySelfService:
-                    description: Enable self service
+                    description: Enable self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins.
                     type: string
                   appLinksJson:
-                    description: Displays specific appLinks for the app
+                    description: Displays specific appLinks for the app. The value
+                      for each application link should be boolean.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar
@@ -372,10 +376,11 @@ spec:
                   id:
                     type: string
                   label:
-                    description: Pretty name of app.
+                    description: The Application's display name.
                     type: string
                   logo:
-                    description: Local path to logo of the application.
+                    description: Local file path to the logo. The file must be in
+                      PNG, JPG, or GIF format, and less than 1 MB in size.
                     type: string
                   logoUrl:
                     description: URL of the application's logo
@@ -397,7 +402,7 @@ spec:
                     description: Sign on mode of application.
                     type: string
                   status:
-                    description: Status of application.
+                    description: Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
                     description: Login URL
@@ -407,16 +412,17 @@ spec:
                       regex
                     type: string
                   userNameTemplate:
-                    description: Username template
+                    description: 'Username template. Default: `${source.login}`'
                     type: string
                   userNameTemplatePushStatus:
-                    description: Push username on update
+                    description: 'Push username on update. Valid values: `PUSH` and
+                      `DONT_PUSH`'
                     type: string
                   userNameTemplateSuffix:
                     description: Username template suffix
                     type: string
                   userNameTemplateType:
-                    description: Username template type
+                    description: 'Username template type. Default: `BUILT_IN`'
                     type: string
                   usernameField:
                     description: Login username field
