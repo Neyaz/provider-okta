@@ -7,6 +7,7 @@ package clients
 import (
 	"context"
 	"encoding/json"
+	"strings"
 
 	"github.com/crossplane/crossplane-runtime/pkg/resource"
 	"github.com/pkg/errors"
@@ -71,9 +72,18 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 		if err != nil {
 			return ps, errors.Wrap(err, errExtractCredentials)
 		}
-		creds := map[string]string{}
-		if err := json.Unmarshal(data, &creds); err != nil {
+		// Unmarshal into interface{} map to support both string and array-typed values
+		// (e.g. scopes is set(string) in the TF schema but historically passed as a plain string)
+		credsRaw := map[string]interface{}{}
+		if err := json.Unmarshal(data, &credsRaw); err != nil {
 			return ps, errors.Wrap(err, errUnmarshalCredentials)
+		}
+		// Collect plain-string fields for backward-compatible access below
+		creds := map[string]string{}
+		for k, v := range credsRaw {
+			if s, ok := v.(string); ok {
+				creds[k] = s
+			}
 		}
 		ps.Configuration = map[string]any{}
 		// Set credentials in Terraform provider configuration.
@@ -95,8 +105,22 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 		if v, ok := creds[keyClientID]; ok {
 			ps.Configuration[keyClientID] = v
 		}
-		if v, ok := creds[keyScopes]; ok {
-			ps.Configuration[keyScopes] = v
+		// scopes is set(string) in the okta TF provider schema — must be []string, not string
+		if raw, ok := credsRaw[keyScopes]; ok {
+			switch v := raw.(type) {
+			case []interface{}:
+				scopes := make([]string, 0, len(v))
+				for _, s := range v {
+					if str, ok := s.(string); ok {
+						scopes = append(scopes, strings.TrimSpace(str))
+					}
+				}
+				ps.Configuration[keyScopes] = scopes
+			case string:
+				if v != "" {
+					ps.Configuration[keyScopes] = strings.Split(strings.TrimSpace(v), ",")
+				}
+			}
 		}
 		if v, ok := creds[keyPrivateKey]; ok {
 			ps.Configuration[keyPrivateKey] = v
