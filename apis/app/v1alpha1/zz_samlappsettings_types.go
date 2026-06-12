@@ -15,7 +15,7 @@ import (
 
 type SAMLAppSettingsObservation struct {
 
-	// Application ID
+	// ID of the application.
 	AppID *string `json:"appId,omitempty" tf:"app_id,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -26,7 +26,7 @@ type SAMLAppSettingsObservation struct {
 
 type SAMLAppSettingsParameters struct {
 
-	// Application ID
+	// ID of the application.
 	// +crossplane:generate:reference:type=github.com/healthcarecom/provider-okta/apis/app/v1alpha1.SAML
 	// +crossplane:generate:reference:extractor=github.com/healthcarecom/provider-okta/apis/app/v1alpha1.SamlID()
 	// +kubebuilder:validation:Optional

@@ -160,6 +160,7 @@ spec:
                     description: Priority of the auth server policy
                     type: number
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                 type: object
               managementPolicy:
@@ -384,6 +385,7 @@ spec:
                     description: Priority of the auth server policy
                     type: number
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                 type: object
               conditions:

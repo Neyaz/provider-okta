@@ -72,15 +72,16 @@ spec:
                     description: Subschema unique string identifier
                     type: string
                   master:
-                    description: SubSchema profile manager, if not set it will inherit
-                      its setting.
+                    description: 'Master priority for the user schema property. It
+                      can be set to `PROFILE_MASTER` or `OKTA`. Default: `PROFILE_MASTER`'
                     type: string
                   pattern:
                     description: The validation pattern to use for the subschema.
                       Must be in form of '.+', or '[<pattern>]+' if present.'
                     type: string
                   permissions:
-                    description: 'SubSchema permissions: HIDE, READ_ONLY, or READ_WRITE.'
+                    description: 'Access control permissions for the property. It
+                      can be set to `READ_WRITE`, `READ_ONLY`, `HIDE`. Default: `READ_ONLY`'
                     type: string
                   required:
                     description: Whether the subschema is required
@@ -89,11 +90,11 @@ spec:
                     description: Subschema title (display name)
                     type: string
                   type:
-                    description: 'Subschema type: string, boolean, number, integer,
-                      array, or object'
+                    description: The type of the schema property. It can be `string`,
+                      `boolean`, `number`, `integer`, `array`, or `object`
                     type: string
                   userType:
-                    description: Custom subschema user type
+                    description: User type ID. By default, it is `default`
                     type: string
                 type: object
               managementPolicy:
@@ -300,15 +301,16 @@ spec:
                     description: Subschema unique string identifier
                     type: string
                   master:
-                    description: SubSchema profile manager, if not set it will inherit
-                      its setting.
+                    description: 'Master priority for the user schema property. It
+                      can be set to `PROFILE_MASTER` or `OKTA`. Default: `PROFILE_MASTER`'
                     type: string
                   pattern:
                     description: The validation pattern to use for the subschema.
                       Must be in form of '.+', or '[<pattern>]+' if present.'
                     type: string
                   permissions:
-                    description: 'SubSchema permissions: HIDE, READ_ONLY, or READ_WRITE.'
+                    description: 'Access control permissions for the property. It
+                      can be set to `READ_WRITE`, `READ_ONLY`, `HIDE`. Default: `READ_ONLY`'
                     type: string
                   required:
                     description: Whether the subschema is required
@@ -317,11 +319,11 @@ spec:
                     description: Subschema title (display name)
                     type: string
                   type:
-                    description: 'Subschema type: string, boolean, number, integer,
-                      array, or object'
+                    description: The type of the schema property. It can be `string`,
+                      `boolean`, `number`, `integer`, `array`, or `object`
                     type: string
                   userType:
-                    description: Custom subschema user type
+                    description: User type ID. By default, it is `default`
                     type: string
                 type: object
               conditions:

@@ -16,12 +16,12 @@ import (
 type AdminRolesObservation struct {
 
 	// The list of Okta user admin roles, e.g. ["APP_ADMIN", "USER_ADMIN"] See API Docs.
-	// User Okta admin roles - ie. ['APP_ADMIN', 'USER_ADMIN']
+	// The list of Okta user admin roles, e.g. `['APP_ADMIN', 'USER_ADMIN']` See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles).
 	AdminRoles []*string `json:"adminRoles,omitempty" tf:"admin_roles,omitempty"`
 
 	// When this setting is enabled, the admins won't receive any of the default Okta
 	// administrator emails. These admins also won't have access to contact Okta Support and open support cases on behalf of your org.
-	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails
+	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails. These admins also won't have access to contact Okta Support and open support cases on behalf of your org.
 	DisableNotifications *bool `json:"disableNotifications,omitempty" tf:"disable_notifications,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
@@ -34,13 +34,13 @@ type AdminRolesObservation struct {
 type AdminRolesParameters struct {
 
 	// The list of Okta user admin roles, e.g. ["APP_ADMIN", "USER_ADMIN"] See API Docs.
-	// User Okta admin roles - ie. ['APP_ADMIN', 'USER_ADMIN']
+	// The list of Okta user admin roles, e.g. `['APP_ADMIN', 'USER_ADMIN']` See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles).
 	// +kubebuilder:validation:Optional
 	AdminRoles []*string `json:"adminRoles,omitempty" tf:"admin_roles,omitempty"`
 
 	// When this setting is enabled, the admins won't receive any of the default Okta
 	// administrator emails. These admins also won't have access to contact Okta Support and open support cases on behalf of your org.
-	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails
+	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails. These admins also won't have access to contact Okta Support and open support cases on behalf of your org.
 	// +kubebuilder:validation:Optional
 	DisableNotifications *bool `json:"disableNotifications,omitempty" tf:"disable_notifications,omitempty"`
 

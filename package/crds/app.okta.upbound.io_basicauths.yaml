@@ -77,7 +77,7 @@ spec:
                     type: string
                   accessibilitySelfService:
                     description: Enable self-service. By default, it is false. Enable
-                      self service
+                      self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins. Application notes for
@@ -86,16 +86,22 @@ spec:
                   appLinksJson:
                     description: Displays specific appLinks for the app. The value
                       for each application link should be boolean. Displays specific
-                      appLinks for the app
+                      appLinks for the app. The value for each application link should
+                      be boolean.
                     type: string
                   authUrl:
                     description: The URL of the authenticating site for this app.
-                      Login button field
+                      The URL of the authenticating site for this app.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar. Display auto submit
                       toolbar
                     type: boolean
+                  credentialsScheme:
+                    description: 'Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`,
+                      `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`,
+                      or `SHARED_USERNAME_AND_PASSWORD`'
+                    type: string
                   enduserNote:
                     description: Application notes for end users. Application notes
                       for end users.
@@ -109,20 +115,48 @@ spec:
                       display application icon to users
                     type: boolean
                   label:
-                    description: The Application's display name. Pretty name of app.
+                    description: The Application's display name. The Application's
+                      display name.
                     type: string
                   logo:
                     description: Local path to the logo. The file must be in PNG,
-                      JPG, or GIF format, and less than 1 MB in size. Local path to
-                      logo of the application.
+                      JPG, or GIF format, and less than 1 MB in size. Local file path
+                      to the logo. The file must be in PNG, JPG, or GIF format, and
+                      less than 1 MB in size.
+                    type: string
+                  revealPassword:
+                    description: Allow user to reveal password. Default is false.
+                      It can not be set to true if credentials_scheme is "ADMIN_SETS_CREDENTIALS",
+                      "SHARED_USERNAME_AND_PASSWORD" or "EXTERNAL_PASSWORD_SYNC".
+                    type: boolean
+                  sharedPassword:
+                    description: Shared password, required for certain schemes.
+                    type: string
+                  sharedUsername:
+                    description: Shared username, required for certain schemes.
                     type: string
                   status:
                     description: Status of application. ("ACTIVE" or "INACTIVE").
-                      Status of application.
+                      Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
-                    description: The URL of the sign-in page for this app. Login password
-                      field
+                    description: The URL of the sign-in page for this app. The URL
+                      of the sign-in page for this app.
+                    type: string
+                  userNameTemplate:
+                    description: 'Username template. Default: `${source.login}`'
+                    type: string
+                  userNameTemplatePushStatus:
+                    description: 'Status of application. ("ACTIVE" or "INACTIVE").
+                      Push username on update. Valid values: `PUSH`, `DONT_PUSH` and
+                      `NOT_CONFIGURED`'
+                    type: string
+                  userNameTemplateSuffix:
+                    description: Username template suffix
+                    type: string
+                  userNameTemplateType:
+                    description: 'Username template type. Default: `BUILT_IN`. Valid
+                      values: `NONE`, `CUSTOM`, `BUILT_IN`'
                     type: string
                 type: object
               managementPolicy:
@@ -332,7 +366,7 @@ spec:
                     type: string
                   accessibilitySelfService:
                     description: Enable self-service. By default, it is false. Enable
-                      self service
+                      self service. Default is `false`
                     type: boolean
                   adminNote:
                     description: Application notes for admins. Application notes for
@@ -341,16 +375,22 @@ spec:
                   appLinksJson:
                     description: Displays specific appLinks for the app. The value
                       for each application link should be boolean. Displays specific
-                      appLinks for the app
+                      appLinks for the app. The value for each application link should
+                      be boolean.
                     type: string
                   authUrl:
                     description: The URL of the authenticating site for this app.
-                      Login button field
+                      The URL of the authenticating site for this app.
                     type: string
                   autoSubmitToolbar:
                     description: Display auto submit toolbar. Display auto submit
                       toolbar
                     type: boolean
+                  credentialsScheme:
+                    description: 'Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`,
+                      `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`,
+                      or `SHARED_USERNAME_AND_PASSWORD`'
+                    type: string
                   enduserNote:
                     description: Application notes for end users. Application notes
                       for end users.
@@ -367,12 +407,14 @@ spec:
                     description: ID of the Application.
                     type: string
                   label:
-                    description: The Application's display name. Pretty name of app.
+                    description: The Application's display name. The Application's
+                      display name.
                     type: string
                   logo:
                     description: Local path to the logo. The file must be in PNG,
-                      JPG, or GIF format, and less than 1 MB in size. Local path to
-                      logo of the application.
+                      JPG, or GIF format, and less than 1 MB in size. Local file path
+                      to the logo. The file must be in PNG, JPG, or GIF format, and
+                      less than 1 MB in size.
                     type: string
                   logoUrl:
                     description: Direct link of application logo. URL of the application's
@@ -381,16 +423,42 @@ spec:
                   name:
                     description: Name of the app.
                     type: string
+                  revealPassword:
+                    description: Allow user to reveal password. Default is false.
+                      It can not be set to true if credentials_scheme is "ADMIN_SETS_CREDENTIALS",
+                      "SHARED_USERNAME_AND_PASSWORD" or "EXTERNAL_PASSWORD_SYNC".
+                    type: boolean
+                  sharedPassword:
+                    description: Shared password, required for certain schemes.
+                    type: string
+                  sharedUsername:
+                    description: Shared username, required for certain schemes.
+                    type: string
                   signOnMode:
                     description: Sign on mode of application.
                     type: string
                   status:
                     description: Status of application. ("ACTIVE" or "INACTIVE").
-                      Status of application.
+                      Status of application. By default, it is `ACTIVE`
                     type: string
                   url:
-                    description: The URL of the sign-in page for this app. Login password
-                      field
+                    description: The URL of the sign-in page for this app. The URL
+                      of the sign-in page for this app.
+                    type: string
+                  userNameTemplate:
+                    description: 'Username template. Default: `${source.login}`'
+                    type: string
+                  userNameTemplatePushStatus:
+                    description: 'Status of application. ("ACTIVE" or "INACTIVE").
+                      Push username on update. Valid values: `PUSH`, `DONT_PUSH` and
+                      `NOT_CONFIGURED`'
+                    type: string
+                  userNameTemplateSuffix:
+                    description: Username template suffix
+                    type: string
+                  userNameTemplateType:
+                    description: 'Username template type. Default: `BUILT_IN`. Valid
+                      values: `NONE`, `CUSTOM`, `BUILT_IN`'
                     type: string
                 type: object
               conditions:

@@ -85,7 +85,7 @@ type UserObservation struct {
 	// User employee number
 	EmployeeNumber *string `json:"employeeNumber,omitempty" tf:"employee_number,omitempty"`
 
-	// If set to `true`, the user will have to change the password at the next login. This property will be used when user is being created and works only when `password` field is set
+	// If set to `true`, the user will have to change the password at the next login. This property will be used when user is being created and works only when `password` field is set. Default: `false`
 	ExpirePasswordOnCreate *bool `json:"expirePasswordOnCreate,omitempty" tf:"expire_password_on_create,omitempty"`
 
 	// User first name
@@ -129,7 +129,7 @@ type UserObservation struct {
 	// Specifies a hashed password to import into Okta.
 	PasswordHash []PasswordHashObservation `json:"passwordHash,omitempty" tf:"password_hash,omitempty"`
 
-	// When specified, the Password Inline Hook is triggered to handle verification of the end user's password the first time the user tries to sign in
+	// Specifies that a Password Import Inline Hook should be triggered to handle verification of the user's password the first time the user logs in. This allows an existing password to be imported into Okta directly from some other store. When updating a user with a password hook the user must be in the `STAGED` status. The `password` field should not be specified when using Password Import Inline Hook.
 	PasswordInlineHook *string `json:"passwordInlineHook,omitempty" tf:"password_inline_hook,omitempty"`
 
 	// User mailing address
@@ -147,6 +147,9 @@ type UserObservation struct {
 	// The raw status of the User in Okta - (status is mapped)
 	RawStatus *string `json:"rawStatus,omitempty" tf:"raw_status,omitempty"`
 
+	// The Realm ID to associate the user with
+	RealmID *string `json:"realmId,omitempty" tf:"realm_id,omitempty"`
+
 	// User Password Recovery Question
 	RecoveryQuestion *string `json:"recoveryQuestion,omitempty" tf:"recovery_question,omitempty"`
 
@@ -159,7 +162,7 @@ type UserObservation struct {
 	// User state or region
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 
-	// The status of the User in Okta - remove to set user back to active/provisioned
+	// User profile property. Valid values are `ACTIVE`, `DEPROVISIONED`, `STAGED`, `SUSPENDED`. Default: `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// User street address
@@ -219,7 +222,7 @@ type UserParameters struct {
 	// +kubebuilder:validation:Optional
 	EmployeeNumber *string `json:"employeeNumber,omitempty" tf:"employee_number,omitempty"`
 
-	// If set to `true`, the user will have to change the password at the next login. This property will be used when user is being created and works only when `password` field is set
+	// If set to `true`, the user will have to change the password at the next login. This property will be used when user is being created and works only when `password` field is set. Default: `false`
 	// +kubebuilder:validation:Optional
 	ExpirePasswordOnCreate *bool `json:"expirePasswordOnCreate,omitempty" tf:"expire_password_on_create,omitempty"`
 
@@ -267,7 +270,7 @@ type UserParameters struct {
 	// +kubebuilder:validation:Optional
 	NickName *string `json:"nickName,omitempty" tf:"nick_name,omitempty"`
 
-	// Old User Password. Should be only set in case the password was not changed using the provider
+	// Old User Password. Should be only set in case the password was not changed using the provider. fter successful password change this field should be removed and `password` field should be used for further changes.
 	// +kubebuilder:validation:Optional
 	OldPasswordSecretRef *v1.SecretKeySelector `json:"oldPasswordSecretRef,omitempty" tf:"-"`
 
@@ -279,7 +282,7 @@ type UserParameters struct {
 	// +kubebuilder:validation:Optional
 	PasswordHash []PasswordHashParameters `json:"passwordHash,omitempty" tf:"password_hash,omitempty"`
 
-	// When specified, the Password Inline Hook is triggered to handle verification of the end user's password the first time the user tries to sign in
+	// Specifies that a Password Import Inline Hook should be triggered to handle verification of the user's password the first time the user logs in. This allows an existing password to be imported into Okta directly from some other store. When updating a user with a password hook the user must be in the `STAGED` status. The `password` field should not be specified when using Password Import Inline Hook.
 	// +kubebuilder:validation:Optional
 	PasswordInlineHook *string `json:"passwordInlineHook,omitempty" tf:"password_inline_hook,omitempty"`
 
@@ -303,6 +306,10 @@ type UserParameters struct {
 	// +kubebuilder:validation:Optional
 	ProfileURL *string `json:"profileUrl,omitempty" tf:"profile_url,omitempty"`
 
+	// The Realm ID to associate the user with
+	// +kubebuilder:validation:Optional
+	RealmID *string `json:"realmId,omitempty" tf:"realm_id,omitempty"`
+
 	// User Password Recovery Answer
 	// +kubebuilder:validation:Optional
 	RecoveryAnswerSecretRef *v1.SecretKeySelector `json:"recoveryAnswerSecretRef,omitempty" tf:"-"`
@@ -323,7 +330,7 @@ type UserParameters struct {
 	// +kubebuilder:validation:Optional
 	State *string `json:"state,omitempty" tf:"state,omitempty"`
 
-	// The status of the User in Okta - remove to set user back to active/provisioned
+	// User profile property. Valid values are `ACTIVE`, `DEPROVISIONED`, `STAGED`, `SUSPENDED`. Default: `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 

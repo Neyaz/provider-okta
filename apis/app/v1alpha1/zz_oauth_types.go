@@ -106,22 +106,26 @@ type OauthObservation struct {
 	// Custom login page URL
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
-	// Enable self service
+	// Enable self service. Default is `false`
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
 	// Application notes for admins.
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
 	// Application settings in JSON format
 	AppSettingsJSON *string `json:"appSettingsJson,omitempty" tf:"app_settings_json,omitempty"`
 
-	// Id of this apps authentication policy
+	// The ID of the associated app_signon_policy. If this property is removed from the application, the default sign-on-policy will be associated with this application. From now on, there is no need to attach authentication_policy for applications of type SERVICE
 	AuthenticationPolicy *string `json:"authenticationPolicy,omitempty" tf:"authentication_policy,omitempty"`
 
-	// Requested key rotation mode.
+	// Requested key rotation mode. If
+	// auto_key_rotation isn't specified, the client automatically opts in for Okta's
+	// key rotation. You can update this property via the API or via the administrator
+	// UI.
+	// See: https://developer.okta.com/docs/reference/api/apps/#oauth-credential-object"
 	AutoKeyRotation *bool `json:"autoKeyRotation,omitempty" tf:"auto_key_rotation,omitempty"`
 
 	// Display auto submit toolbar
@@ -133,16 +137,22 @@ type OauthObservation struct {
 	// URI to a web page providing information about the client.
 	ClientURI *string `json:"clientUri,omitempty" tf:"client_uri,omitempty"`
 
-	// *Early Access Property*. Indicates whether user consent is required or implicit. Valid values: REQUIRED, TRUSTED. Default value is TRUSTED
+	// *Early Access Property*. Indicates whether user consent is required or implicit. Valid values: REQUIRED, TRUSTED. Default value is TRUSTED. Note: Enable `API_ACCESS_MANAGEMENT`, `API_ACCESS_MANAGEMENT_CONSENT` feature flags in your org to use this property.
 	ConsentMethod *string `json:"consentMethod,omitempty" tf:"consent_method,omitempty"`
 
 	// Application notes for end users.
 	EnduserNote *string `json:"enduserNote,omitempty" tf:"enduser_note,omitempty"`
 
+	// *Early Access Property*. Determines whether Okta sends sid and iss in the logout request.
+	FrontchannelLogoutSessionRequired *bool `json:"frontchannelLogoutSessionRequired,omitempty" tf:"frontchannel_logout_session_required,omitempty"`
+
+	// *Early Access Property*. URL where Okta sends the logout request. Required when participate_slo is true.
+	FrontchannelLogoutURI *string `json:"frontchannelLogoutUri,omitempty" tf:"frontchannel_logout_uri,omitempty"`
+
 	// List of OAuth 2.0 grant types. Conditional validation params found here https://developer.okta.com/docs/api/resources/apps#credentials-settings-details. Defaults to minimum requirements per app type.
 	GrantTypes []*string `json:"grantTypes,omitempty" tf:"grant_types,omitempty"`
 
-	// Groups claim for an OpenID Connect client application (argument is ignored when API auth is done with OAuth 2.0 credentials)
+	// Groups claim for an OpenID Connect client application (DEPRECATED: This field will be removed in a future version. Use Authorization Server Claims instead).
 	GroupsClaim []GroupsClaimObservation `json:"groupsClaim,omitempty" tf:"groups_claim,omitempty"`
 
 	// Do not display application icon on mobile app
@@ -159,12 +169,13 @@ type OauthObservation struct {
 	// *Early Access Property*. Indicates whether the Okta Authorization Server uses the original Okta org domain URL or a custom domain URL as the issuer of ID token for this client.
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
+	// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
 	Jwks []JwksObservation `json:"jwks,omitempty" tf:"jwks,omitempty"`
 
 	// URL reference to JWKS
 	JwksURI *string `json:"jwksUri,omitempty" tf:"jwks_uri,omitempty"`
 
-	// Pretty name of app.
+	// The Application's display name.
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
 	// The type of Idp-Initiated login that the client supports, if any
@@ -176,7 +187,7 @@ type OauthObservation struct {
 	// URI that initiates login.
 	LoginURI *string `json:"loginUri,omitempty" tf:"login_uri,omitempty"`
 
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
 	// URI that references a logo for the client.
@@ -188,8 +199,11 @@ type OauthObservation struct {
 	// Name of the app.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
-	// This tells the provider not to persist the application's secret to state. If this is ever changes from true => false your app will be recreated.
+	// This tells the provider not manage the client_secret value in state. When this is false (the default), it will cause the auto-generated client_secret to be persisted in the client_secret attribute in state. This also means that every time an update to this app is run, this value is also set on the API. If this changes from false => true, the `client_secret` is dropped from state and the secret at the time of the apply is what remains. If this is ever changes from true => false your app will be recreated, due to the need to regenerate a secret we can store in state.
 	OmitSecret *bool `json:"omitSecret,omitempty" tf:"omit_secret,omitempty"`
+
+	// *Early Access Property*. Allows the app to participate in front-channel Single Logout. Note: You can only enable participate_slo for web and browser application types. When set to true, frontchannel_logout_uri must also be provided. Enable `SINGLE_LOGOUT_SUPPORT` feature flag in your org to use this property.
+	ParticipateSLO *bool `json:"participateSlo,omitempty" tf:"participate_slo,omitempty"`
 
 	// Require Proof Key for Code Exchange (PKCE) for additional verification key rotation mode. See: https://developer.okta.com/docs/reference/api/apps/#oauth-credential-object
 	PkceRequired *bool `json:"pkceRequired,omitempty" tf:"pkce_required,omitempty"`
@@ -212,16 +226,16 @@ type OauthObservation struct {
 	// *Early Access Property* Refresh token rotation behavior, required with grant types refresh_token
 	RefreshTokenRotation *string `json:"refreshTokenRotation,omitempty" tf:"refresh_token_rotation,omitempty"`
 
-	// List of OAuth 2.0 response type strings.
+	// List of OAuth 2.0 response type strings. Valid values are any combination of: `code`, `token`, and `id_token`.
 	ResponseTypes []*string `json:"responseTypes,omitempty" tf:"response_types,omitempty"`
 
 	// Sign on mode of application.
 	SignOnMode *string `json:"signOnMode,omitempty" tf:"sign_on_mode,omitempty"`
 
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// Requested authentication method for the token endpoint.
+	// Requested authentication method for the token endpoint, valid values include:  'client_secret_basic', 'client_secret_post', 'client_secret_jwt', 'private_key_jwt', 'none', etc.
 	TokenEndpointAuthMethod *string `json:"tokenEndpointAuthMethod,omitempty" tf:"token_endpoint_auth_method,omitempty"`
 
 	// URI to web page providing client tos (terms of service).
@@ -230,16 +244,16 @@ type OauthObservation struct {
 	// The type of client application.
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// Username template
+	// Username template. Default: `${source.login}`
 	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
 
-	// Push username on update
+	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
 	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
 
 	// Username template suffix
 	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
 
-	// Username template type
+	// Username template type. Default: `BUILT_IN`
 	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 
 	// *Early Access Property*. Indicates if the client is allowed to use wildcard matching of redirect_uris
@@ -256,7 +270,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
-	// Enable self service
+	// Enable self service. Default is `false`
 	// +kubebuilder:validation:Optional
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
@@ -264,7 +278,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	// +kubebuilder:validation:Optional
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
@@ -272,11 +286,15 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	AppSettingsJSON *string `json:"appSettingsJson,omitempty" tf:"app_settings_json,omitempty"`
 
-	// Id of this apps authentication policy
+	// The ID of the associated app_signon_policy. If this property is removed from the application, the default sign-on-policy will be associated with this application. From now on, there is no need to attach authentication_policy for applications of type SERVICE
 	// +kubebuilder:validation:Optional
 	AuthenticationPolicy *string `json:"authenticationPolicy,omitempty" tf:"authentication_policy,omitempty"`
 
-	// Requested key rotation mode.
+	// Requested key rotation mode. If
+	// auto_key_rotation isn't specified, the client automatically opts in for Okta's
+	// key rotation. You can update this property via the API or via the administrator
+	// UI.
+	// See: https://developer.okta.com/docs/reference/api/apps/#oauth-credential-object"
 	// +kubebuilder:validation:Optional
 	AutoKeyRotation *bool `json:"autoKeyRotation,omitempty" tf:"auto_key_rotation,omitempty"`
 
@@ -284,7 +302,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	AutoSubmitToolbar *bool `json:"autoSubmitToolbar,omitempty" tf:"auto_submit_toolbar,omitempty"`
 
-	// OAuth client secret key, this can be set when token_endpoint_auth_method is client_secret_basic.
+	// The user provided OAuth client secret key value, this can be set when token_endpoint_auth_method is client_secret_basic. This does nothing when `omit_secret is set to true.
 	// +kubebuilder:validation:Optional
 	ClientBasicSecretSecretRef *v1.SecretKeySelector `json:"clientBasicSecretSecretRef,omitempty" tf:"-"`
 
@@ -296,7 +314,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	ClientURI *string `json:"clientUri,omitempty" tf:"client_uri,omitempty"`
 
-	// *Early Access Property*. Indicates whether user consent is required or implicit. Valid values: REQUIRED, TRUSTED. Default value is TRUSTED
+	// *Early Access Property*. Indicates whether user consent is required or implicit. Valid values: REQUIRED, TRUSTED. Default value is TRUSTED. Note: Enable `API_ACCESS_MANAGEMENT`, `API_ACCESS_MANAGEMENT_CONSENT` feature flags in your org to use this property.
 	// +kubebuilder:validation:Optional
 	ConsentMethod *string `json:"consentMethod,omitempty" tf:"consent_method,omitempty"`
 
@@ -304,11 +322,19 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	EnduserNote *string `json:"enduserNote,omitempty" tf:"enduser_note,omitempty"`
 
+	// *Early Access Property*. Determines whether Okta sends sid and iss in the logout request.
+	// +kubebuilder:validation:Optional
+	FrontchannelLogoutSessionRequired *bool `json:"frontchannelLogoutSessionRequired,omitempty" tf:"frontchannel_logout_session_required,omitempty"`
+
+	// *Early Access Property*. URL where Okta sends the logout request. Required when participate_slo is true.
+	// +kubebuilder:validation:Optional
+	FrontchannelLogoutURI *string `json:"frontchannelLogoutUri,omitempty" tf:"frontchannel_logout_uri,omitempty"`
+
 	// List of OAuth 2.0 grant types. Conditional validation params found here https://developer.okta.com/docs/api/resources/apps#credentials-settings-details. Defaults to minimum requirements per app type.
 	// +kubebuilder:validation:Optional
 	GrantTypes []*string `json:"grantTypes,omitempty" tf:"grant_types,omitempty"`
 
-	// Groups claim for an OpenID Connect client application (argument is ignored when API auth is done with OAuth 2.0 credentials)
+	// Groups claim for an OpenID Connect client application (DEPRECATED: This field will be removed in a future version. Use Authorization Server Claims instead).
 	// +kubebuilder:validation:Optional
 	GroupsClaim []GroupsClaimParameters `json:"groupsClaim,omitempty" tf:"groups_claim,omitempty"`
 
@@ -328,6 +354,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
+	// JSON Web Key Set (JWKS) for application. Note: Inline JWKS may have compatibility issues with v6 SDK. Consider using jwks_uri instead.
 	// +kubebuilder:validation:Optional
 	Jwks []JwksParameters `json:"jwks,omitempty" tf:"jwks,omitempty"`
 
@@ -335,7 +362,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	JwksURI *string `json:"jwksUri,omitempty" tf:"jwks_uri,omitempty"`
 
-	// Pretty name of app.
+	// The Application's display name.
 	// +kubebuilder:validation:Optional
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
@@ -351,7 +378,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	LoginURI *string `json:"loginUri,omitempty" tf:"login_uri,omitempty"`
 
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	// +kubebuilder:validation:Optional
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
@@ -359,9 +386,13 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	LogoURI *string `json:"logoUri,omitempty" tf:"logo_uri,omitempty"`
 
-	// This tells the provider not to persist the application's secret to state. If this is ever changes from true => false your app will be recreated.
+	// This tells the provider not manage the client_secret value in state. When this is false (the default), it will cause the auto-generated client_secret to be persisted in the client_secret attribute in state. This also means that every time an update to this app is run, this value is also set on the API. If this changes from false => true, the `client_secret` is dropped from state and the secret at the time of the apply is what remains. If this is ever changes from true => false your app will be recreated, due to the need to regenerate a secret we can store in state.
 	// +kubebuilder:validation:Optional
 	OmitSecret *bool `json:"omitSecret,omitempty" tf:"omit_secret,omitempty"`
+
+	// *Early Access Property*. Allows the app to participate in front-channel Single Logout. Note: You can only enable participate_slo for web and browser application types. When set to true, frontchannel_logout_uri must also be provided. Enable `SINGLE_LOGOUT_SUPPORT` feature flag in your org to use this property.
+	// +kubebuilder:validation:Optional
+	ParticipateSLO *bool `json:"participateSlo,omitempty" tf:"participate_slo,omitempty"`
 
 	// Require Proof Key for Code Exchange (PKCE) for additional verification key rotation mode. See: https://developer.okta.com/docs/reference/api/apps/#oauth-credential-object
 	// +kubebuilder:validation:Optional
@@ -391,15 +422,15 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	RefreshTokenRotation *string `json:"refreshTokenRotation,omitempty" tf:"refresh_token_rotation,omitempty"`
 
-	// List of OAuth 2.0 response type strings.
+	// List of OAuth 2.0 response type strings. Valid values are any combination of: `code`, `token`, and `id_token`.
 	// +kubebuilder:validation:Optional
 	ResponseTypes []*string `json:"responseTypes,omitempty" tf:"response_types,omitempty"`
 
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
-	// Requested authentication method for the token endpoint.
+	// Requested authentication method for the token endpoint, valid values include:  'client_secret_basic', 'client_secret_post', 'client_secret_jwt', 'private_key_jwt', 'none', etc.
 	// +kubebuilder:validation:Optional
 	TokenEndpointAuthMethod *string `json:"tokenEndpointAuthMethod,omitempty" tf:"token_endpoint_auth_method,omitempty"`
 
@@ -411,11 +442,11 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
-	// Username template
+	// Username template. Default: `${source.login}`
 	// +kubebuilder:validation:Optional
 	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
 
-	// Push username on update
+	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
 	// +kubebuilder:validation:Optional
 	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
 
@@ -423,7 +454,7 @@ type OauthParameters struct {
 	// +kubebuilder:validation:Optional
 	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
 
-	// Username template type
+	// Username template type. Default: `BUILT_IN`
 	// +kubebuilder:validation:Optional
 	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 

@@ -68,83 +68,135 @@ spec:
               forProvider:
                 properties:
                   accountLinkAction:
+                    description: 'Specifies the account linking action for an IdP
+                      user. Default: `AUTO`'
                     type: string
                   accountLinkGroupInclude:
+                    description: Group memberships to determine link candidates.
                     items:
                       type: string
                     type: array
                   acsType:
+                    description: 'The type of ACS. It can be `INSTANCE` or `ORG`.
+                      Default: `INSTANCE`'
                     type: string
                   deprovisionedAction:
+                    description: 'Action for a previously deprovisioned IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
                     type: string
                   groupsAction:
+                    description: 'Provisioning action for IdP user''s group memberships.
+                      It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`'
                     type: string
                   groupsAssignment:
+                    description: List of Okta Group IDs to add an IdP user as a member
+                      with the `ASSIGN` `groups_action`.
                     items:
                       type: string
                     type: array
                   groupsAttribute:
+                    description: IdP user profile attribute name (case-insensitive)
+                      for an array value that contains group memberships.
                     type: string
                   groupsFilter:
+                    description: Whitelist of Okta Group identifiers that are allowed
+                      for the `APPEND` or `SYNC` `groups_action`.
                     items:
                       type: string
                     type: array
+                  honorPersistentNameId:
+                    description: Determines if the IdP should persist account linking
+                      when the incoming assertion NameID format is urn:oasis:names:tc:SAML:2.0:nameid-format:persistent
+                    type: boolean
                   issuer:
+                    description: URI that identifies the issuer.
                     type: string
                   issuerMode:
                     description: Indicates whether Okta uses the original Okta org
                       domain URL, or a custom domain URL
                     type: string
                   kid:
+                    description: The ID of the signing key.
                     type: string
                   maxClockSkew:
+                    description: Maximum allowable clock-skew when processing messages
+                      from the IdP.
                     type: number
                   name:
                     description: Name of the IdP
                     type: string
                   nameFormat:
+                    description: The name identifier format to use. By default `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`.
                     type: string
                   profileMaster:
+                    description: Determines if the IdP should act as a source of truth
+                      for user profile attributes.
                     type: boolean
                   provisioningAction:
+                    description: 'Provisioning action for an IdP user during authentication.
+                      Default: `AUTO`'
                     type: string
                   requestSignatureAlgorithm:
-                    description: The XML digital Signature Algorithm used when signing
-                      an <AuthnRequest> message
+                    description: 'The XML digital Signature Algorithm used when signing
+                      an `AuthnRequest` message. It can be `SHA-256` or `SHA-1`. Default:
+                      `SHA-256`'
                     type: string
                   requestSignatureScope:
-                    description: Specifies whether to digitally sign <AuthnRequest>
-                      messages to the IdP
+                    description: 'Specifies whether to digitally sign an AuthnRequest
+                      messages to the IdP. It can be `REQUEST` or `NONE`. Default:
+                      `REQUEST`'
                     type: string
                   responseSignatureAlgorithm:
-                    description: The minimum XML digital Signature Algorithm allowed
-                      when verifying a <SAMLResponse> message or <Assertion> element
+                    description: 'The minimum XML digital signature algorithm allowed
+                      when verifying a `SAMLResponse` message or Assertion element.
+                      It can be `SHA-256` or `SHA-1`. Default: `SHA-256`'
                     type: string
                   responseSignatureScope:
-                    description: Specifies whether to verify a <SAMLResponse> message
-                      or <Assertion> element XML digital signature
+                    description: 'Specifies whether to verify a `SAMLResponse` message
+                      or Assertion element XML digital signature. It can be `RESPONSE`,
+                      `ASSERTION`, or `ANY`. Default: `ANY`'
                     type: string
                   ssoBinding:
+                    description: 'The method of making an SSO request. It can be set
+                      to `HTTP-POST` or `HTTP-REDIRECT`. Default: `HTTP-POST`'
                     type: string
                   ssoDestination:
+                    description: URI reference indicating the address to which the
+                      AuthnRequest message is sent.
                     type: string
                   ssoUrl:
+                    description: URL of binding-specific endpoint to send an AuthnRequest
+                      message to IdP.
                     type: string
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   subjectFilter:
+                    description: Optional regular expression pattern used to filter
+                      untrusted IdP usernames.
                     type: string
                   subjectFormat:
+                    description: The name format.
                     items:
                       type: string
                     type: array
                   subjectMatchAttribute:
+                    description: Okta user profile attribute for matching transformed
+                      IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
                     type: string
                   subjectMatchType:
+                    description: Determines the Okta user profile attribute match
+                      conditions for account linking and authentication of the transformed
+                      IdP username. By default, it is set to `USERNAME`. It can be
+                      set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
                     type: string
                   suspendedAction:
+                    description: 'Action for a previously suspended IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
                     type: string
                   usernameTemplate:
+                    description: 'Okta EL Expression to generate or transform a unique
+                      username for the IdP user. Default: `idpuser.email`'
                     type: string
                 type: object
               managementPolicy:
@@ -348,93 +400,145 @@ spec:
               atProvider:
                 properties:
                   accountLinkAction:
+                    description: 'Specifies the account linking action for an IdP
+                      user. Default: `AUTO`'
                     type: string
                   accountLinkGroupInclude:
+                    description: Group memberships to determine link candidates.
                     items:
                       type: string
                     type: array
                   acsBinding:
                     type: string
                   acsType:
+                    description: 'The type of ACS. It can be `INSTANCE` or `ORG`.
+                      Default: `INSTANCE`'
                     type: string
                   audience:
                     type: string
                   deprovisionedAction:
+                    description: 'Action for a previously deprovisioned IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
                     type: string
                   groupsAction:
+                    description: 'Provisioning action for IdP user''s group memberships.
+                      It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`'
                     type: string
                   groupsAssignment:
+                    description: List of Okta Group IDs to add an IdP user as a member
+                      with the `ASSIGN` `groups_action`.
                     items:
                       type: string
                     type: array
                   groupsAttribute:
+                    description: IdP user profile attribute name (case-insensitive)
+                      for an array value that contains group memberships.
                     type: string
                   groupsFilter:
+                    description: Whitelist of Okta Group identifiers that are allowed
+                      for the `APPEND` or `SYNC` `groups_action`.
                     items:
                       type: string
                     type: array
+                  honorPersistentNameId:
+                    description: Determines if the IdP should persist account linking
+                      when the incoming assertion NameID format is urn:oasis:names:tc:SAML:2.0:nameid-format:persistent
+                    type: boolean
                   id:
                     type: string
                   issuer:
+                    description: URI that identifies the issuer.
                     type: string
                   issuerMode:
                     description: Indicates whether Okta uses the original Okta org
                       domain URL, or a custom domain URL
                     type: string
                   kid:
+                    description: The ID of the signing key.
                     type: string
                   maxClockSkew:
+                    description: Maximum allowable clock-skew when processing messages
+                      from the IdP.
                     type: number
                   name:
                     description: Name of the IdP
                     type: string
                   nameFormat:
+                    description: The name identifier format to use. By default `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`.
                     type: string
                   profileMaster:
+                    description: Determines if the IdP should act as a source of truth
+                      for user profile attributes.
                     type: boolean
                   provisioningAction:
+                    description: 'Provisioning action for an IdP user during authentication.
+                      Default: `AUTO`'
                     type: string
                   requestSignatureAlgorithm:
-                    description: The XML digital Signature Algorithm used when signing
-                      an <AuthnRequest> message
+                    description: 'The XML digital Signature Algorithm used when signing
+                      an `AuthnRequest` message. It can be `SHA-256` or `SHA-1`. Default:
+                      `SHA-256`'
                     type: string
                   requestSignatureScope:
-                    description: Specifies whether to digitally sign <AuthnRequest>
-                      messages to the IdP
+                    description: 'Specifies whether to digitally sign an AuthnRequest
+                      messages to the IdP. It can be `REQUEST` or `NONE`. Default:
+                      `REQUEST`'
                     type: string
                   responseSignatureAlgorithm:
-                    description: The minimum XML digital Signature Algorithm allowed
-                      when verifying a <SAMLResponse> message or <Assertion> element
+                    description: 'The minimum XML digital signature algorithm allowed
+                      when verifying a `SAMLResponse` message or Assertion element.
+                      It can be `SHA-256` or `SHA-1`. Default: `SHA-256`'
                     type: string
                   responseSignatureScope:
-                    description: Specifies whether to verify a <SAMLResponse> message
-                      or <Assertion> element XML digital signature
+                    description: 'Specifies whether to verify a `SAMLResponse` message
+                      or Assertion element XML digital signature. It can be `RESPONSE`,
+                      `ASSERTION`, or `ANY`. Default: `ANY`'
                     type: string
                   ssoBinding:
+                    description: 'The method of making an SSO request. It can be set
+                      to `HTTP-POST` or `HTTP-REDIRECT`. Default: `HTTP-POST`'
                     type: string
                   ssoDestination:
+                    description: URI reference indicating the address to which the
+                      AuthnRequest message is sent.
                     type: string
                   ssoUrl:
+                    description: URL of binding-specific endpoint to send an AuthnRequest
+                      message to IdP.
                     type: string
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   subjectFilter:
+                    description: Optional regular expression pattern used to filter
+                      untrusted IdP usernames.
                     type: string
                   subjectFormat:
+                    description: The name format.
                     items:
                       type: string
                     type: array
                   subjectMatchAttribute:
+                    description: Okta user profile attribute for matching transformed
+                      IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
                     type: string
                   subjectMatchType:
+                    description: Determines the Okta user profile attribute match
+                      conditions for account linking and authentication of the transformed
+                      IdP username. By default, it is set to `USERNAME`. It can be
+                      set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
                     type: string
                   suspendedAction:
+                    description: 'Action for a previously suspended IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
                     type: string
                   type:
                     type: string
                   userTypeId:
                     type: string
                   usernameTemplate:
+                    description: 'Okta EL Expression to generate or transform a unique
+                      username for the IdP user. Default: `idpuser.email`'
                     type: string
                 type: object
               conditions:

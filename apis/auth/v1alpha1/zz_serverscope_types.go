@@ -18,7 +18,7 @@ type ServerScopeObservation struct {
 	// Auth server ID
 	AuthServerID *string `json:"authServerId,omitempty" tf:"auth_server_id,omitempty"`
 
-	// EA Feature and thus it is simply ignored if the feature is off
+	// Indicates whether a consent dialog is needed for the scope. It can be set to `REQUIRED` or `IMPLICIT`. Default: `IMPLICIT`
 	Consent *string `json:"consent,omitempty" tf:"consent,omitempty"`
 
 	// A default scope will be returned in an access token when the client omits the scope parameter in a token request, provided this scope is allowed as part of the access policy rule.
@@ -32,7 +32,7 @@ type ServerScopeObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Whether to publish metadata or not, matching API type despite the fact it could just be a boolean
+	// Whether to publish metadata or not. It can be set to `ALL_CLIENTS` or `NO_CLIENTS`. Default: `ALL_CLIENTS`
 	MetadataPublish *string `json:"metadataPublish,omitempty" tf:"metadata_publish,omitempty"`
 
 	// Auth server scope name
@@ -61,7 +61,7 @@ type ServerScopeParameters struct {
 	// +kubebuilder:validation:Optional
 	AuthServerIDSelector *v1.Selector `json:"authServerIdSelector,omitempty" tf:"-"`
 
-	// EA Feature and thus it is simply ignored if the feature is off
+	// Indicates whether a consent dialog is needed for the scope. It can be set to `REQUIRED` or `IMPLICIT`. Default: `IMPLICIT`
 	// +kubebuilder:validation:Optional
 	Consent *string `json:"consent,omitempty" tf:"consent,omitempty"`
 
@@ -77,7 +77,7 @@ type ServerScopeParameters struct {
 	// +kubebuilder:validation:Optional
 	DisplayName *string `json:"displayName,omitempty" tf:"display_name,omitempty"`
 
-	// Whether to publish metadata or not, matching API type despite the fact it could just be a boolean
+	// Whether to publish metadata or not. It can be set to `ALL_CLIENTS` or `NO_CLIENTS`. Default: `ALL_CLIENTS`
 	// +kubebuilder:validation:Optional
 	MetadataPublish *string `json:"metadataPublish,omitempty" tf:"metadata_publish,omitempty"`
 

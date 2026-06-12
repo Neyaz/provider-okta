@@ -68,20 +68,27 @@ spec:
               forProvider:
                 properties:
                   accountLinkAction:
+                    description: 'Specifies the account linking action for an IdP
+                      user. Default: `AUTO`'
                     type: string
                   accountLinkGroupInclude:
+                    description: Group memberships to determine link candidates.
                     items:
                       type: string
                     type: array
                   authorizationBinding:
+                    description: The method of making an authorization request. It
+                      can be set to `HTTP-POST` or `HTTP-REDIRECT`.
                     type: string
                   authorizationUrl:
+                    description: IdP Authorization Server (AS) endpoint to request
+                      consent from the user and obtain an authorization code grant.
                     type: string
                   clientId:
+                    description: Unique identifier issued by AS for the Okta IdP instance.
                     type: string
                   clientSecretSecretRef:
-                    description: A SecretKeySelector is a reference to a secret key
-                      in an arbitrary namespace.
+                    description: Client secret issued by AS for the Okta IdP instance.
                     properties:
                       key:
                         description: The key to select.
@@ -98,70 +105,123 @@ spec:
                     - namespace
                     type: object
                   deprovisionedAction:
+                    description: 'Action for a previously deprovisioned IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
+                    type: string
+                  filter:
+                    description: Optional regular expression pattern used to filter
+                      untrusted IdP usernames.
                     type: string
                   groupsAction:
+                    description: 'Provisioning action for IdP user''s group memberships.
+                      It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`'
                     type: string
                   groupsAssignment:
+                    description: List of Okta Group IDs to add an IdP user as a member
+                      with the `ASSIGN` `groups_action`.
                     items:
                       type: string
                     type: array
                   groupsAttribute:
+                    description: IdP user profile attribute name (case-insensitive)
+                      for an array value that contains group memberships.
                     type: string
                   groupsFilter:
+                    description: Whitelist of Okta Group identifiers that are allowed
+                      for the `APPEND` or `SYNC` `groups_action`.
                     items:
                       type: string
                     type: array
                   issuerMode:
-                    description: Indicates whether Okta uses the original Okta org
-                      domain URL, custom domain URL, or dynamic. See Identity Provider
-                      attributes - issuerMode - https://developer.okta.com/docs/reference/api/idps/#identity-provider-attributes
+                    description: 'Indicates whether Okta uses the original Okta org
+                      domain URL, a custom domain URL, or dynamic. It can be `ORG_URL`,
+                      `CUSTOM_URL`, or `DYNAMIC`. Default: `ORG_URL`'
                     type: string
                   issuerUrl:
+                    description: URI that identifies the issuer.
                     type: string
                   jwksBinding:
+                    description: The method of making a request for the OIDC JWKS.
+                      It can be set to `HTTP-POST` or `HTTP-REDIRECT`
                     type: string
                   jwksUrl:
+                    description: Endpoint where the keys signer publishes its keys
+                      in a JWK Set.
                     type: string
                   maxClockSkew:
+                    description: Maximum allowable clock-skew when processing messages
+                      from the IdP.
                     type: number
                   name:
                     description: Name of the IdP
                     type: string
+                  pkceRequired:
+                    description: 'Require Proof Key for Code Exchange (PKCE) for additional
+                      verification key rotation mode. See: https://developer.okta.com/docs/reference/api/idps/#oauth-2-0-and-openid-connect-client-object'
+                    type: boolean
                   profileMaster:
+                    description: Determines if the IdP should act as a source of truth
+                      for user profile attributes.
                     type: boolean
                   protocolType:
+                    description: 'The type of protocol to use. It can be `OIDC` or
+                      `OAUTH2`. Default: `OIDC`'
                     type: string
                   provisioningAction:
+                    description: 'Provisioning action for an IdP user during authentication.
+                      Default: `AUTO`'
                     type: string
                   requestSignatureAlgorithm:
-                    description: The HMAC Signature Algorithm used when signing an
-                      authorization request
+                    description: 'The HMAC Signature Algorithm used when signing an
+                      authorization request. Defaults to `HS256`. It can be `HS256`,
+                      `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE:
+                      `SHA-256` an undocumented legacy value and not continue to be
+                      valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object'
                     type: string
                   requestSignatureScope:
-                    description: Specifies whether to digitally sign an authorization
-                      request to the IdP
+                    description: Specifies whether to digitally sign an AuthnRequest
+                      messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST`
+                      or `NONE`.
                     type: string
                   scopes:
+                    description: The scopes of the IdP.
                     items:
                       type: string
                     type: array
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   subjectMatchAttribute:
+                    description: Okta user profile attribute for matching transformed
+                      IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
                     type: string
                   subjectMatchType:
+                    description: Determines the Okta user profile attribute match
+                      conditions for account linking and authentication of the transformed
+                      IdP username. By default, it is set to `USERNAME`. It can be
+                      set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
                     type: string
                   suspendedAction:
+                    description: 'Action for a previously suspended IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
                     type: string
                   tokenBinding:
+                    description: The method of making a token request. It can be set
+                      to `HTTP-POST` or `HTTP-REDIRECT`.
                     type: string
                   tokenUrl:
+                    description: IdP Authorization Server (AS) endpoint to exchange
+                      the authorization code grant for an access token.
                     type: string
                   userInfoBinding:
                     type: string
                   userInfoUrl:
+                    description: Protected resource endpoint that returns claims about
+                      the authenticated user.
                     type: string
                   usernameTemplate:
+                    description: 'Okta EL Expression to generate or transform a unique
+                      username for the IdP user. Default: `idpuser.email`'
                     type: string
                 type: object
               managementPolicy:
@@ -379,78 +439,135 @@ spec:
               atProvider:
                 properties:
                   accountLinkAction:
+                    description: 'Specifies the account linking action for an IdP
+                      user. Default: `AUTO`'
                     type: string
                   accountLinkGroupInclude:
+                    description: Group memberships to determine link candidates.
                     items:
                       type: string
                     type: array
                   authorizationBinding:
+                    description: The method of making an authorization request. It
+                      can be set to `HTTP-POST` or `HTTP-REDIRECT`.
                     type: string
                   authorizationUrl:
+                    description: IdP Authorization Server (AS) endpoint to request
+                      consent from the user and obtain an authorization code grant.
                     type: string
                   clientId:
+                    description: Unique identifier issued by AS for the Okta IdP instance.
                     type: string
                   deprovisionedAction:
+                    description: 'Action for a previously deprovisioned IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
+                    type: string
+                  filter:
+                    description: Optional regular expression pattern used to filter
+                      untrusted IdP usernames.
                     type: string
                   groupsAction:
+                    description: 'Provisioning action for IdP user''s group memberships.
+                      It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`'
                     type: string
                   groupsAssignment:
+                    description: List of Okta Group IDs to add an IdP user as a member
+                      with the `ASSIGN` `groups_action`.
                     items:
                       type: string
                     type: array
                   groupsAttribute:
+                    description: IdP user profile attribute name (case-insensitive)
+                      for an array value that contains group memberships.
                     type: string
                   groupsFilter:
+                    description: Whitelist of Okta Group identifiers that are allowed
+                      for the `APPEND` or `SYNC` `groups_action`.
                     items:
                       type: string
                     type: array
                   id:
                     type: string
                   issuerMode:
-                    description: Indicates whether Okta uses the original Okta org
-                      domain URL, custom domain URL, or dynamic. See Identity Provider
-                      attributes - issuerMode - https://developer.okta.com/docs/reference/api/idps/#identity-provider-attributes
+                    description: 'Indicates whether Okta uses the original Okta org
+                      domain URL, a custom domain URL, or dynamic. It can be `ORG_URL`,
+                      `CUSTOM_URL`, or `DYNAMIC`. Default: `ORG_URL`'
                     type: string
                   issuerUrl:
+                    description: URI that identifies the issuer.
                     type: string
                   jwksBinding:
+                    description: The method of making a request for the OIDC JWKS.
+                      It can be set to `HTTP-POST` or `HTTP-REDIRECT`
                     type: string
                   jwksUrl:
+                    description: Endpoint where the keys signer publishes its keys
+                      in a JWK Set.
                     type: string
                   maxClockSkew:
+                    description: Maximum allowable clock-skew when processing messages
+                      from the IdP.
                     type: number
                   name:
                     description: Name of the IdP
                     type: string
+                  pkceRequired:
+                    description: 'Require Proof Key for Code Exchange (PKCE) for additional
+                      verification key rotation mode. See: https://developer.okta.com/docs/reference/api/idps/#oauth-2-0-and-openid-connect-client-object'
+                    type: boolean
                   profileMaster:
+                    description: Determines if the IdP should act as a source of truth
+                      for user profile attributes.
                     type: boolean
                   protocolType:
+                    description: 'The type of protocol to use. It can be `OIDC` or
+                      `OAUTH2`. Default: `OIDC`'
                     type: string
                   provisioningAction:
+                    description: 'Provisioning action for an IdP user during authentication.
+                      Default: `AUTO`'
                     type: string
                   requestSignatureAlgorithm:
-                    description: The HMAC Signature Algorithm used when signing an
-                      authorization request
+                    description: 'The HMAC Signature Algorithm used when signing an
+                      authorization request. Defaults to `HS256`. It can be `HS256`,
+                      `HS384`, `HS512`, `SHA-256`. `RS256`, `RS384`, or `RS512`. NOTE:
+                      `SHA-256` an undocumented legacy value and not continue to be
+                      valid. See API docs https://developer.okta.com/docs/reference/api/idps/#oidc-request-signature-algorithm-object'
                     type: string
                   requestSignatureScope:
-                    description: Specifies whether to digitally sign an authorization
-                      request to the IdP
+                    description: Specifies whether to digitally sign an AuthnRequest
+                      messages to the IdP. Defaults to `REQUEST`. It can be `REQUEST`
+                      or `NONE`.
                     type: string
                   scopes:
+                    description: The scopes of the IdP.
                     items:
                       type: string
                     type: array
                   status:
+                    description: Default to `ACTIVE`
                     type: string
                   subjectMatchAttribute:
+                    description: Okta user profile attribute for matching transformed
+                      IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
                     type: string
                   subjectMatchType:
+                    description: Determines the Okta user profile attribute match
+                      conditions for account linking and authentication of the transformed
+                      IdP username. By default, it is set to `USERNAME`. It can be
+                      set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
                     type: string
                   suspendedAction:
+                    description: 'Action for a previously suspended IdP user during
+                      authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`'
                     type: string
                   tokenBinding:
+                    description: The method of making a token request. It can be set
+                      to `HTTP-POST` or `HTTP-REDIRECT`.
                     type: string
                   tokenUrl:
+                    description: IdP Authorization Server (AS) endpoint to exchange
+                      the authorization code grant for an access token.
                     type: string
                   type:
                     description: Type of OIDC IdP.
@@ -458,10 +575,16 @@ spec:
                   userInfoBinding:
                     type: string
                   userInfoUrl:
+                    description: Protected resource endpoint that returns claims about
+                      the authenticated user.
                     type: string
                   userTypeId:
+                    description: User type ID. Can be used as `target_id` in the `okta_profile_mapping`
+                      resource.
                     type: string
                   usernameTemplate:
+                    description: 'Okta EL Expression to generate or transform a unique
+                      username for the IdP user. Default: `idpuser.email`'
                     type: string
                 type: object
               conditions:

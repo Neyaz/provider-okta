@@ -707,6 +707,11 @@ func (in *UserObservation) DeepCopyInto(out *UserObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.RealmID != nil {
+		in, out := &in.RealmID, &out.RealmID
+		*out = new(string)
+		**out = **in
+	}
 	if in.RecoveryQuestion != nil {
 		in, out := &in.RecoveryQuestion, &out.RecoveryQuestion
 		*out = new(string)
@@ -932,6 +937,11 @@ func (in *UserParameters) DeepCopyInto(out *UserParameters) {
 	}
 	if in.ProfileURL != nil {
 		in, out := &in.ProfileURL, &out.ProfileURL
+		*out = new(string)
+		**out = **in
+	}
+	if in.RealmID != nil {
+		in, out := &in.RealmID, &out.RealmID
 		*out = new(string)
 		**out = **in
 	}

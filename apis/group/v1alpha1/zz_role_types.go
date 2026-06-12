@@ -15,7 +15,7 @@ import (
 
 type RoleObservation struct {
 
-	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails
+	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails. These admins also won't have access to contact Okta Support and open support cases on behalf of your org.
 	DisableNotifications *bool `json:"disableNotifications,omitempty" tf:"disable_notifications,omitempty"`
 
 	// ID of group to attach admin roles to
@@ -23,19 +23,38 @@ type RoleObservation struct {
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
-	// Type of Role to assign
+	// Resource Set ID. Required for role_type = `CUSTOM`
+	ResourceSetID *string `json:"resourceSetId,omitempty" tf:"resource_set_id,omitempty"`
+
+	// Role ID. Required for role_type = `CUSTOM`
+	RoleID *string `json:"roleId,omitempty" tf:"role_id,omitempty"`
+
+	// Admin role assigned to the group. It can be any one of the following values:
+	// "API_ADMIN",
+	// "APP_ADMIN",
+	// "CUSTOM",
+	// "GROUP_MEMBERSHIP_ADMIN",
+	// "HELP_DESK_ADMIN",
+	// "MOBILE_ADMIN",
+	// "ORG_ADMIN",
+	// "READ_ONLY_ADMIN",
+	// "REPORT_ADMIN",
+	// "SUPER_ADMIN",
+	// "USER_ADMIN"
+	// . See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles).
+	// - "USER_ADMIN" is the Group Administrator.
 	RoleType *string `json:"roleType,omitempty" tf:"role_type,omitempty"`
 
-	// List of apps ids for the targets of the admin role.
+	// A list of app names (name represents set of app instances, like 'salesforce' or 'facebook'), or a combination of app name and app instance ID (like 'facebook.0oapsqQ6dv19pqyEo0g3') you would like as the targets of the admin role. - Only supported when used with the role type `APP_ADMIN`.
 	TargetAppList []*string `json:"targetAppList,omitempty" tf:"target_app_list,omitempty"`
 
-	// List of groups ids for the targets of the admin role.
+	// A list of group IDs you would like as the targets of the admin role. - Only supported when used with the role types: `GROUP_MEMBERSHIP_ADMIN`, `HELP_DESK_ADMIN`, or `USER_ADMIN`.
 	TargetGroupList []*string `json:"targetGroupList,omitempty" tf:"target_group_list,omitempty"`
 }
 
 type RoleParameters struct {
 
-	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails
+	// When this setting is enabled, the admins won't receive any of the default Okta administrator emails. These admins also won't have access to contact Okta Support and open support cases on behalf of your org.
 	// +kubebuilder:validation:Optional
 	DisableNotifications *bool `json:"disableNotifications,omitempty" tf:"disable_notifications,omitempty"`
 
@@ -53,15 +72,36 @@ type RoleParameters struct {
 	// +kubebuilder:validation:Optional
 	GroupIDSelector *v1.Selector `json:"groupIdSelector,omitempty" tf:"-"`
 
-	// Type of Role to assign
+	// Resource Set ID. Required for role_type = `CUSTOM`
+	// +kubebuilder:validation:Optional
+	ResourceSetID *string `json:"resourceSetId,omitempty" tf:"resource_set_id,omitempty"`
+
+	// Role ID. Required for role_type = `CUSTOM`
+	// +kubebuilder:validation:Optional
+	RoleID *string `json:"roleId,omitempty" tf:"role_id,omitempty"`
+
+	// Admin role assigned to the group. It can be any one of the following values:
+	// "API_ADMIN",
+	// "APP_ADMIN",
+	// "CUSTOM",
+	// "GROUP_MEMBERSHIP_ADMIN",
+	// "HELP_DESK_ADMIN",
+	// "MOBILE_ADMIN",
+	// "ORG_ADMIN",
+	// "READ_ONLY_ADMIN",
+	// "REPORT_ADMIN",
+	// "SUPER_ADMIN",
+	// "USER_ADMIN"
+	// . See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles).
+	// - "USER_ADMIN" is the Group Administrator.
 	// +kubebuilder:validation:Optional
 	RoleType *string `json:"roleType,omitempty" tf:"role_type,omitempty"`
 
-	// List of apps ids for the targets of the admin role.
+	// A list of app names (name represents set of app instances, like 'salesforce' or 'facebook'), or a combination of app name and app instance ID (like 'facebook.0oapsqQ6dv19pqyEo0g3') you would like as the targets of the admin role. - Only supported when used with the role type `APP_ADMIN`.
 	// +kubebuilder:validation:Optional
 	TargetAppList []*string `json:"targetAppList,omitempty" tf:"target_app_list,omitempty"`
 
-	// List of groups ids for the targets of the admin role.
+	// A list of group IDs you would like as the targets of the admin role. - Only supported when used with the role types: `GROUP_MEMBERSHIP_ADMIN`, `HELP_DESK_ADMIN`, or `USER_ADMIN`.
 	// +kubebuilder:validation:Optional
 	TargetGroupList []*string `json:"targetGroupList,omitempty" tf:"target_group_list,omitempty"`
 }

@@ -14,109 +14,150 @@ import (
 )
 
 type SAMLObservation struct {
+
+	// Specifies the account linking action for an IdP user. Default: `AUTO`
 	AccountLinkAction *string `json:"accountLinkAction,omitempty" tf:"account_link_action,omitempty"`
 
+	// Group memberships to determine link candidates.
 	AccountLinkGroupInclude []*string `json:"accountLinkGroupInclude,omitempty" tf:"account_link_group_include,omitempty"`
 
 	AcsBinding *string `json:"acsBinding,omitempty" tf:"acs_binding,omitempty"`
 
+	// The type of ACS. It can be `INSTANCE` or `ORG`. Default: `INSTANCE`
 	AcsType *string `json:"acsType,omitempty" tf:"acs_type,omitempty"`
 
 	Audience *string `json:"audience,omitempty" tf:"audience,omitempty"`
 
+	// Action for a previously deprovisioned IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	DeprovisionedAction *string `json:"deprovisionedAction,omitempty" tf:"deprovisioned_action,omitempty"`
 
+	// Provisioning action for IdP user's group memberships. It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`
 	GroupsAction *string `json:"groupsAction,omitempty" tf:"groups_action,omitempty"`
 
+	// List of Okta Group IDs to add an IdP user as a member with the `ASSIGN` `groups_action`.
 	GroupsAssignment []*string `json:"groupsAssignment,omitempty" tf:"groups_assignment,omitempty"`
 
+	// IdP user profile attribute name (case-insensitive) for an array value that contains group memberships.
 	GroupsAttribute *string `json:"groupsAttribute,omitempty" tf:"groups_attribute,omitempty"`
 
+	// Whitelist of Okta Group identifiers that are allowed for the `APPEND` or `SYNC` `groups_action`.
 	GroupsFilter []*string `json:"groupsFilter,omitempty" tf:"groups_filter,omitempty"`
+
+	// Determines if the IdP should persist account linking when the incoming assertion NameID format is urn:oasis:names:tc:SAML:2.0:nameid-format:persistent
+	HonorPersistentNameID *bool `json:"honorPersistentNameId,omitempty" tf:"honor_persistent_name_id,omitempty"`
 
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
+	// URI that identifies the issuer.
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
 	// Indicates whether Okta uses the original Okta org domain URL, or a custom domain URL
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
+	// The ID of the signing key.
 	Kid *string `json:"kid,omitempty" tf:"kid,omitempty"`
 
+	// Maximum allowable clock-skew when processing messages from the IdP.
 	MaxClockSkew *float64 `json:"maxClockSkew,omitempty" tf:"max_clock_skew,omitempty"`
 
 	// Name of the IdP
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// The name identifier format to use. By default `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`.
 	NameFormat *string `json:"nameFormat,omitempty" tf:"name_format,omitempty"`
 
+	// Determines if the IdP should act as a source of truth for user profile attributes.
 	ProfileMaster *bool `json:"profileMaster,omitempty" tf:"profile_master,omitempty"`
 
+	// Provisioning action for an IdP user during authentication. Default: `AUTO`
 	ProvisioningAction *string `json:"provisioningAction,omitempty" tf:"provisioning_action,omitempty"`
 
-	// The XML digital Signature Algorithm used when signing an <AuthnRequest> message
+	// The XML digital Signature Algorithm used when signing an `AuthnRequest` message. It can be `SHA-256` or `SHA-1`. Default: `SHA-256`
 	RequestSignatureAlgorithm *string `json:"requestSignatureAlgorithm,omitempty" tf:"request_signature_algorithm,omitempty"`
 
-	// Specifies whether to digitally sign <AuthnRequest> messages to the IdP
+	// Specifies whether to digitally sign an AuthnRequest messages to the IdP. It can be `REQUEST` or `NONE`. Default: `REQUEST`
 	RequestSignatureScope *string `json:"requestSignatureScope,omitempty" tf:"request_signature_scope,omitempty"`
 
-	// The minimum XML digital Signature Algorithm allowed when verifying a <SAMLResponse> message or <Assertion> element
+	// The minimum XML digital signature algorithm allowed when verifying a `SAMLResponse` message or Assertion element. It can be `SHA-256` or `SHA-1`. Default: `SHA-256`
 	ResponseSignatureAlgorithm *string `json:"responseSignatureAlgorithm,omitempty" tf:"response_signature_algorithm,omitempty"`
 
-	// Specifies whether to verify a <SAMLResponse> message or <Assertion> element XML digital signature
+	// Specifies whether to verify a `SAMLResponse` message or Assertion element XML digital signature. It can be `RESPONSE`, `ASSERTION`, or `ANY`. Default: `ANY`
 	ResponseSignatureScope *string `json:"responseSignatureScope,omitempty" tf:"response_signature_scope,omitempty"`
 
+	// The method of making an SSO request. It can be set to `HTTP-POST` or `HTTP-REDIRECT`. Default: `HTTP-POST`
 	SsoBinding *string `json:"ssoBinding,omitempty" tf:"sso_binding,omitempty"`
 
+	// URI reference indicating the address to which the AuthnRequest message is sent.
 	SsoDestination *string `json:"ssoDestination,omitempty" tf:"sso_destination,omitempty"`
 
+	// URL of binding-specific endpoint to send an AuthnRequest message to IdP.
 	SsoURL *string `json:"ssoUrl,omitempty" tf:"sso_url,omitempty"`
 
+	// Default to `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
+	// Optional regular expression pattern used to filter untrusted IdP usernames.
 	SubjectFilter *string `json:"subjectFilter,omitempty" tf:"subject_filter,omitempty"`
 
+	// The name format.
 	SubjectFormat []*string `json:"subjectFormat,omitempty" tf:"subject_format,omitempty"`
 
+	// Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
 	SubjectMatchAttribute *string `json:"subjectMatchAttribute,omitempty" tf:"subject_match_attribute,omitempty"`
 
+	// Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
 	SubjectMatchType *string `json:"subjectMatchType,omitempty" tf:"subject_match_type,omitempty"`
 
+	// Action for a previously suspended IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	SuspendedAction *string `json:"suspendedAction,omitempty" tf:"suspended_action,omitempty"`
 
 	Type *string `json:"type,omitempty" tf:"type,omitempty"`
 
 	UserTypeID *string `json:"userTypeId,omitempty" tf:"user_type_id,omitempty"`
 
+	// Okta EL Expression to generate or transform a unique username for the IdP user. Default: `idpuser.email`
 	UsernameTemplate *string `json:"usernameTemplate,omitempty" tf:"username_template,omitempty"`
 }
 
 type SAMLParameters struct {
 
+	// Specifies the account linking action for an IdP user. Default: `AUTO`
 	// +kubebuilder:validation:Optional
 	AccountLinkAction *string `json:"accountLinkAction,omitempty" tf:"account_link_action,omitempty"`
 
+	// Group memberships to determine link candidates.
 	// +kubebuilder:validation:Optional
 	AccountLinkGroupInclude []*string `json:"accountLinkGroupInclude,omitempty" tf:"account_link_group_include,omitempty"`
 
+	// The type of ACS. It can be `INSTANCE` or `ORG`. Default: `INSTANCE`
 	// +kubebuilder:validation:Optional
 	AcsType *string `json:"acsType,omitempty" tf:"acs_type,omitempty"`
 
+	// Action for a previously deprovisioned IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	// +kubebuilder:validation:Optional
 	DeprovisionedAction *string `json:"deprovisionedAction,omitempty" tf:"deprovisioned_action,omitempty"`
 
+	// Provisioning action for IdP user's group memberships. It can be `NONE`, `SYNC`, `APPEND`, or `ASSIGN`. Default: `NONE`
 	// +kubebuilder:validation:Optional
 	GroupsAction *string `json:"groupsAction,omitempty" tf:"groups_action,omitempty"`
 
+	// List of Okta Group IDs to add an IdP user as a member with the `ASSIGN` `groups_action`.
 	// +kubebuilder:validation:Optional
 	GroupsAssignment []*string `json:"groupsAssignment,omitempty" tf:"groups_assignment,omitempty"`
 
+	// IdP user profile attribute name (case-insensitive) for an array value that contains group memberships.
 	// +kubebuilder:validation:Optional
 	GroupsAttribute *string `json:"groupsAttribute,omitempty" tf:"groups_attribute,omitempty"`
 
+	// Whitelist of Okta Group identifiers that are allowed for the `APPEND` or `SYNC` `groups_action`.
 	// +kubebuilder:validation:Optional
 	GroupsFilter []*string `json:"groupsFilter,omitempty" tf:"groups_filter,omitempty"`
 
+	// Determines if the IdP should persist account linking when the incoming assertion NameID format is urn:oasis:names:tc:SAML:2.0:nameid-format:persistent
+	// +kubebuilder:validation:Optional
+	HonorPersistentNameID *bool `json:"honorPersistentNameId,omitempty" tf:"honor_persistent_name_id,omitempty"`
+
+	// URI that identifies the issuer.
 	// +kubebuilder:validation:Optional
 	Issuer *string `json:"issuer,omitempty" tf:"issuer,omitempty"`
 
@@ -124,9 +165,11 @@ type SAMLParameters struct {
 	// +kubebuilder:validation:Optional
 	IssuerMode *string `json:"issuerMode,omitempty" tf:"issuer_mode,omitempty"`
 
+	// The ID of the signing key.
 	// +kubebuilder:validation:Optional
 	Kid *string `json:"kid,omitempty" tf:"kid,omitempty"`
 
+	// Maximum allowable clock-skew when processing messages from the IdP.
 	// +kubebuilder:validation:Optional
 	MaxClockSkew *float64 `json:"maxClockSkew,omitempty" tf:"max_clock_skew,omitempty"`
 
@@ -134,58 +177,71 @@ type SAMLParameters struct {
 	// +kubebuilder:validation:Optional
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// The name identifier format to use. By default `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`.
 	// +kubebuilder:validation:Optional
 	NameFormat *string `json:"nameFormat,omitempty" tf:"name_format,omitempty"`
 
+	// Determines if the IdP should act as a source of truth for user profile attributes.
 	// +kubebuilder:validation:Optional
 	ProfileMaster *bool `json:"profileMaster,omitempty" tf:"profile_master,omitempty"`
 
+	// Provisioning action for an IdP user during authentication. Default: `AUTO`
 	// +kubebuilder:validation:Optional
 	ProvisioningAction *string `json:"provisioningAction,omitempty" tf:"provisioning_action,omitempty"`
 
-	// The XML digital Signature Algorithm used when signing an <AuthnRequest> message
+	// The XML digital Signature Algorithm used when signing an `AuthnRequest` message. It can be `SHA-256` or `SHA-1`. Default: `SHA-256`
 	// +kubebuilder:validation:Optional
 	RequestSignatureAlgorithm *string `json:"requestSignatureAlgorithm,omitempty" tf:"request_signature_algorithm,omitempty"`
 
-	// Specifies whether to digitally sign <AuthnRequest> messages to the IdP
+	// Specifies whether to digitally sign an AuthnRequest messages to the IdP. It can be `REQUEST` or `NONE`. Default: `REQUEST`
 	// +kubebuilder:validation:Optional
 	RequestSignatureScope *string `json:"requestSignatureScope,omitempty" tf:"request_signature_scope,omitempty"`
 
-	// The minimum XML digital Signature Algorithm allowed when verifying a <SAMLResponse> message or <Assertion> element
+	// The minimum XML digital signature algorithm allowed when verifying a `SAMLResponse` message or Assertion element. It can be `SHA-256` or `SHA-1`. Default: `SHA-256`
 	// +kubebuilder:validation:Optional
 	ResponseSignatureAlgorithm *string `json:"responseSignatureAlgorithm,omitempty" tf:"response_signature_algorithm,omitempty"`
 
-	// Specifies whether to verify a <SAMLResponse> message or <Assertion> element XML digital signature
+	// Specifies whether to verify a `SAMLResponse` message or Assertion element XML digital signature. It can be `RESPONSE`, `ASSERTION`, or `ANY`. Default: `ANY`
 	// +kubebuilder:validation:Optional
 	ResponseSignatureScope *string `json:"responseSignatureScope,omitempty" tf:"response_signature_scope,omitempty"`
 
+	// The method of making an SSO request. It can be set to `HTTP-POST` or `HTTP-REDIRECT`. Default: `HTTP-POST`
 	// +kubebuilder:validation:Optional
 	SsoBinding *string `json:"ssoBinding,omitempty" tf:"sso_binding,omitempty"`
 
+	// URI reference indicating the address to which the AuthnRequest message is sent.
 	// +kubebuilder:validation:Optional
 	SsoDestination *string `json:"ssoDestination,omitempty" tf:"sso_destination,omitempty"`
 
+	// URL of binding-specific endpoint to send an AuthnRequest message to IdP.
 	// +kubebuilder:validation:Optional
 	SsoURL *string `json:"ssoUrl,omitempty" tf:"sso_url,omitempty"`
 
+	// Default to `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
+	// Optional regular expression pattern used to filter untrusted IdP usernames.
 	// +kubebuilder:validation:Optional
 	SubjectFilter *string `json:"subjectFilter,omitempty" tf:"subject_filter,omitempty"`
 
+	// The name format.
 	// +kubebuilder:validation:Optional
 	SubjectFormat []*string `json:"subjectFormat,omitempty" tf:"subject_format,omitempty"`
 
+	// Okta user profile attribute for matching transformed IdP username. Only for matchType `CUSTOM_ATTRIBUTE`.
 	// +kubebuilder:validation:Optional
 	SubjectMatchAttribute *string `json:"subjectMatchAttribute,omitempty" tf:"subject_match_attribute,omitempty"`
 
+	// Determines the Okta user profile attribute match conditions for account linking and authentication of the transformed IdP username. By default, it is set to `USERNAME`. It can be set to `USERNAME`, `EMAIL`, `USERNAME_OR_EMAIL` or `CUSTOM_ATTRIBUTE`.
 	// +kubebuilder:validation:Optional
 	SubjectMatchType *string `json:"subjectMatchType,omitempty" tf:"subject_match_type,omitempty"`
 
+	// Action for a previously suspended IdP user during authentication. Can be `NONE` or `REACTIVATE`. Default: `NONE`
 	// +kubebuilder:validation:Optional
 	SuspendedAction *string `json:"suspendedAction,omitempty" tf:"suspended_action,omitempty"`
 
+	// Okta EL Expression to generate or transform a unique username for the IdP user. Default: `idpuser.email`
 	// +kubebuilder:validation:Optional
 	UsernameTemplate *string `json:"usernameTemplate,omitempty" tf:"username_template,omitempty"`
 }

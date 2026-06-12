@@ -259,6 +259,16 @@ func (in *RoleObservation) DeepCopyInto(out *RoleObservation) {
 		*out = new(string)
 		**out = **in
 	}
+	if in.ResourceSetID != nil {
+		in, out := &in.ResourceSetID, &out.ResourceSetID
+		*out = new(string)
+		**out = **in
+	}
+	if in.RoleID != nil {
+		in, out := &in.RoleID, &out.RoleID
+		*out = new(string)
+		**out = **in
+	}
 	if in.RoleType != nil {
 		in, out := &in.RoleType, &out.RoleType
 		*out = new(string)
@@ -320,6 +330,16 @@ func (in *RoleParameters) DeepCopyInto(out *RoleParameters) {
 		in, out := &in.GroupIDSelector, &out.GroupIDSelector
 		*out = new(v1.Selector)
 		(*in).DeepCopyInto(*out)
+	}
+	if in.ResourceSetID != nil {
+		in, out := &in.ResourceSetID, &out.ResourceSetID
+		*out = new(string)
+		**out = **in
+	}
+	if in.RoleID != nil {
+		in, out := &in.RoleID, &out.RoleID
+		*out = new(string)
+		**out = **in
 	}
 	if in.RoleType != nil {
 		in, out := &in.RoleType, &out.RoleType

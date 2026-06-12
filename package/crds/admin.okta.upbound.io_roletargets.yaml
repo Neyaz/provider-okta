@@ -75,13 +75,13 @@ spec:
                       type: string
                     type: array
                   groups:
-                    description: List of group IDs
+                    description: List of group IDs. Conflicts with apps
                     items:
                       type: string
                     type: array
                   roleType:
                     description: Type of the role that is assigned to the user and
-                      supports optional targets
+                      supports optional targets. See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles)
                     type: string
                   userId:
                     description: User associated with the role
@@ -362,7 +362,7 @@ spec:
                       type: string
                     type: array
                   groups:
-                    description: List of group IDs
+                    description: List of group IDs. Conflicts with apps
                     items:
                       type: string
                     type: array
@@ -373,7 +373,7 @@ spec:
                     type: string
                   roleType:
                     description: Type of the role that is assigned to the user and
-                      supports optional targets
+                      supports optional targets. See [API Docs](https://developer.okta.com/docs/api/openapi/okta-management/guides/roles/#standard-roles)
                     type: string
                   userId:
                     description: User associated with the role

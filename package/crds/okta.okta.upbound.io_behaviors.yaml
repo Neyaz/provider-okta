@@ -69,26 +69,33 @@ spec:
                 properties:
                   locationGranularityType:
                     description: Determines the method and level of detail used to
-                      evaluate the behavior.
+                      evaluate the behavior. Required for `ANOMALOUS_LOCATION` behavior
+                      type. Can be set to `LAT_LONG`, `CITY`, `COUNTRY` or `SUBDIVISION`.
                     type: string
                   name:
                     description: Name of the behavior
                     type: string
                   numberOfAuthentications:
                     description: The number of recent authentications used to evaluate
-                      the behavior.
+                      the behavior. Required for `ANOMALOUS_LOCATION`, `ANOMALOUS_DEVICE`
+                      and `ANOMALOUS_IP` behavior types.
                     type: number
                   radiusFromLocation:
-                    description: Radius from location (in kilometers)
+                    description: Radius from location (in kilometers). Should be at
+                      least 5. Required when `location_granularity_type` is set to
+                      `LAT_LONG`.
                     type: number
                   status:
-                    description: 'Behavior status: ACTIVE or INACTIVE.'
+                    description: 'Behavior status: ACTIVE or INACTIVE. Default: `ACTIVE`'
                     type: string
                   type:
-                    description: Behavior type
+                    description: Type of the behavior. Can be set to `ANOMALOUS_LOCATION`,
+                      `ANOMALOUS_DEVICE`, `ANOMALOUS_IP` or `VELOCITY`. Resource will
+                      be recreated when the type changes.e
                     type: string
                   velocity:
-                    description: Velocity (in kilometers per hour).
+                    description: Velocity (in kilometers per hour). Should be at least
+                      1. Required for `VELOCITY` behavior
                     type: number
                 type: object
               managementPolicy:
@@ -291,26 +298,33 @@ spec:
                     type: string
                   locationGranularityType:
                     description: Determines the method and level of detail used to
-                      evaluate the behavior.
+                      evaluate the behavior. Required for `ANOMALOUS_LOCATION` behavior
+                      type. Can be set to `LAT_LONG`, `CITY`, `COUNTRY` or `SUBDIVISION`.
                     type: string
                   name:
                     description: Name of the behavior
                     type: string
                   numberOfAuthentications:
                     description: The number of recent authentications used to evaluate
-                      the behavior.
+                      the behavior. Required for `ANOMALOUS_LOCATION`, `ANOMALOUS_DEVICE`
+                      and `ANOMALOUS_IP` behavior types.
                     type: number
                   radiusFromLocation:
-                    description: Radius from location (in kilometers)
+                    description: Radius from location (in kilometers). Should be at
+                      least 5. Required when `location_granularity_type` is set to
+                      `LAT_LONG`.
                     type: number
                   status:
-                    description: 'Behavior status: ACTIVE or INACTIVE.'
+                    description: 'Behavior status: ACTIVE or INACTIVE. Default: `ACTIVE`'
                     type: string
                   type:
-                    description: Behavior type
+                    description: Type of the behavior. Can be set to `ANOMALOUS_LOCATION`,
+                      `ANOMALOUS_DEVICE`, `ANOMALOUS_IP` or `VELOCITY`. Resource will
+                      be recreated when the type changes.e
                     type: string
                   velocity:
-                    description: Velocity (in kilometers per hour).
+                    description: Velocity (in kilometers per hour). Should be at least
+                      1. Required for `VELOCITY` behavior
                     type: number
                 type: object
               conditions:

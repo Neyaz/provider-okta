@@ -13,10 +13,25 @@ import (
 	v1 "github.com/crossplane/crossplane-runtime/apis/common/v1"
 )
 
+type AcsEndpointsIndicesObservation struct {
+	Index *float64 `json:"index,omitempty" tf:"index,omitempty"`
+
+	URL *string `json:"url,omitempty" tf:"url,omitempty"`
+}
+
+type AcsEndpointsIndicesParameters struct {
+
+	// +kubebuilder:validation:Required
+	Index *float64 `json:"index" tf:"index,omitempty"`
+
+	// +kubebuilder:validation:Required
+	URL *string `json:"url" tf:"url,omitempty"`
+}
+
 type AttributeStatementsObservation struct {
 
 	// Type of group attribute filter. Valid values are: "STARTS_WITH", "EQUALS", "CONTAINS", or "REGEX"
-	// Type of group attribute filter
+	// Type of group attribute filter. Valid values are: `STARTS_WITH`, `EQUALS`, `CONTAINS`, or `REGEX`
 	FilterType *string `json:"filterType,omitempty" tf:"filter_type,omitempty"`
 
 	// Filter value to use.
@@ -28,7 +43,7 @@ type AttributeStatementsObservation struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// The attribute namespace. It can be set to "urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified", "urn:oasis:names:tc:SAML:2.0:attrname-format:uri", or "urn:oasis:names:tc:SAML:2.0:attrname-format:basic".
-	// The name format of the attribute
+	// The attribute namespace. It can be set to `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`, `urn:oasis:names:tc:SAML:2.0:attrname-format:uri`, or `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`
 	Namespace *string `json:"namespace,omitempty" tf:"namespace,omitempty"`
 
 	// The type of attribute statement value. Valid values are: "EXPRESSION" or "GROUP". Default is "EXPRESSION".
@@ -42,7 +57,7 @@ type AttributeStatementsObservation struct {
 type AttributeStatementsParameters struct {
 
 	// Type of group attribute filter. Valid values are: "STARTS_WITH", "EQUALS", "CONTAINS", or "REGEX"
-	// Type of group attribute filter
+	// Type of group attribute filter. Valid values are: `STARTS_WITH`, `EQUALS`, `CONTAINS`, or `REGEX`
 	// +kubebuilder:validation:Optional
 	FilterType *string `json:"filterType,omitempty" tf:"filter_type,omitempty"`
 
@@ -57,7 +72,7 @@ type AttributeStatementsParameters struct {
 	Name *string `json:"name" tf:"name,omitempty"`
 
 	// The attribute namespace. It can be set to "urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified", "urn:oasis:names:tc:SAML:2.0:attrname-format:uri", or "urn:oasis:names:tc:SAML:2.0:attrname-format:basic".
-	// The name format of the attribute
+	// The attribute namespace. It can be set to `urn:oasis:names:tc:SAML:2.0:attrname-format:unspecified`, `urn:oasis:names:tc:SAML:2.0:attrname-format:uri`, or `urn:oasis:names:tc:SAML:2.0:attrname-format:basic`
 	// +kubebuilder:validation:Optional
 	Namespace *string `json:"namespace,omitempty" tf:"namespace,omitempty"`
 
@@ -118,19 +133,22 @@ type SAMLObservation struct {
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
 	// Enable self-service. Default is: false.
-	// Enable self service
+	// Enable self service. Default is `false`
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
 	// An array of ACS endpoints. You can configure a maximum of 100 endpoints.
-	// List of ACS endpoints for this SAML application
+	// An array of ACS endpoints. You can configure a maximum of 100 endpoints.
 	AcsEndpoints []*string `json:"acsEndpoints,omitempty" tf:"acs_endpoints,omitempty"`
+
+	// ACS endpoints with indices, as a set of maps with `url` and `index` keys.
+	AcsEndpointsIndices []AcsEndpointsIndicesObservation `json:"acsEndpointsIndices,omitempty" tf:"acs_endpoints_indices,omitempty"`
 
 	// Application notes for admins.
 	// Application notes for admins.
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
 	// Displays specific appLinks for the app. The value for each application link should be boolean.
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
 	// Application settings in JSON format.
@@ -149,7 +167,7 @@ type SAMLObservation struct {
 	Audience *string `json:"audience,omitempty" tf:"audience,omitempty"`
 
 	// The ID of the associated app_signon_policy. If this property is removed from the application the default sign-on-policy will be associated with this application.
-	// Id of this apps authentication policy
+	// The ID of the associated `app_signon_policy`. If this property is removed from the application the `default` sign-on-policy will be associated with this application.y
 	AuthenticationPolicy *string `json:"authenticationPolicy,omitempty" tf:"authentication_policy,omitempty"`
 
 	// Identifies the SAML authentication context class for the assertion’s authentication statement.
@@ -157,7 +175,7 @@ type SAMLObservation struct {
 	AuthnContextClassRef *string `json:"authnContextClassRef,omitempty" tf:"authn_context_class_ref,omitempty"`
 
 	// Display auto submit toolbar. Default is: false
-	// Display auto submit toolbar
+	// Display auto submit toolbar. Default is: `false`
 	AutoSubmitToolbar *bool `json:"autoSubmitToolbar,omitempty" tf:"auto_submit_toolbar,omitempty"`
 
 	// The raw signing certificate.
@@ -213,7 +231,7 @@ type SAMLObservation struct {
 	HideWeb *bool `json:"hideWeb,omitempty" tf:"hide_web,omitempty"`
 
 	// Prompt user to re-authenticate if SP asks for it. Default is: false
-	// Prompt user to re-authenticate if SP asks for it
+	// Prompt user to re-authenticate if SP asks for it. Default is: `false`
 	HonorForceAuthn *bool `json:"honorForceAuthn,omitempty" tf:"honor_force_authn,omitempty"`
 
 	// id of application.
@@ -236,11 +254,11 @@ type SAMLObservation struct {
 	KeyID *string `json:"keyId,omitempty" tf:"key_id,omitempty"`
 
 	// Certificate name. This modulates the rotation of keys. New name == new key. Required to be set with key_years_valid.
-	// Certificate name. This modulates the rotation of keys. New name == new key.
+	// Certificate name. This modulates the rotation of keys. New name == new key. Required to be set with `key_years_valid`
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Number of years the certificate is valid (2 - 10 years).
-	// Number of years the certificate is valid.
+	// Number of years the certificate is valid (2 - 10 years).
 	KeyYearsValid *float64 `json:"keyYearsValid,omitempty" tf:"key_years_valid,omitempty"`
 
 	// An array of all key credentials for the application. Format of each entry is as follows:
@@ -248,11 +266,11 @@ type SAMLObservation struct {
 	Keys []KeysObservation `json:"keys,omitempty" tf:"keys,omitempty"`
 
 	// label of application.
-	// Pretty name of app.
+	// The Application's display name.
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
 	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
 	// Direct link of application logo.
@@ -272,7 +290,16 @@ type SAMLObservation struct {
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
 	// name of application from the Okta Integration Network, if not included a custom app will be created.  If not provided the following arguments are required:
-	// Name of preexisting SAML application. For instance 'slack'
+	// Name of application from the Okta Integration Network. For instance 'slack'. If not included a custom app will be created.  If not provided the following arguments are required:
+	// 'sso_url'
+	// 'recipient'
+	// 'destination'
+	// 'audience'
+	// 'subject_name_id_template'
+	// 'subject_name_id_format'
+	// 'signature_algorithm'
+	// 'digest_algorithm'
+	// 'authn_context_class_ref'
 	PreconfiguredApp *string `json:"preconfiguredApp,omitempty" tf:"preconfigured_app,omitempty"`
 
 	// The location where the app may present the SAML assertion.
@@ -292,7 +319,7 @@ type SAMLObservation struct {
 	SAMLSignedRequestEnabled *bool `json:"samlSignedRequestEnabled,omitempty" tf:"saml_signed_request_enabled,omitempty"`
 
 	// SAML version for the app's sign-on mode. Valid values are: "2.0" or "1.1". Default is "2.0".
-	// SAML version for the app's sign-on mode
+	// SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
 	SAMLVersion *string `json:"samlVersion,omitempty" tf:"saml_version,omitempty"`
 
 	// Sign-on mode of application.
@@ -300,11 +327,11 @@ type SAMLObservation struct {
 	SignOnMode *string `json:"signOnMode,omitempty" tf:"sign_on_mode,omitempty"`
 
 	// Signature algorithm used ot digitally sign the assertion and response.
-	// Signature algorithm used ot digitally sign the assertion and response
+	// Signature algorithm used to digitally sign the assertion and response
 	SignatureAlgorithm *string `json:"signatureAlgorithm,omitempty" tf:"signature_algorithm,omitempty"`
 
 	// x509 encoded certificate that the Service Provider uses to sign Single Logout requests.  Note: should be provided without -----BEGIN CERTIFICATE----- and -----END CERTIFICATE-----, see official documentation.
-	// x509 encoded certificate that the Service Provider uses to sign Single Logout requests
+	// x509 encoded certificate that the Service Provider uses to sign Single Logout requests. Note: should be provided without `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`, see [official documentation](https://developer.okta.com/docs/reference/api/apps/#service-provider-certificate).
 	SingleLogoutCertificate *string `json:"singleLogoutCertificate,omitempty" tf:"single_logout_certificate,omitempty"`
 
 	// The issuer of the Service Provider that generates the Single Logout request.
@@ -324,7 +351,7 @@ type SAMLObservation struct {
 	SsoURL *string `json:"ssoUrl,omitempty" tf:"sso_url,omitempty"`
 
 	// status of application.
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// Identifies the SAML processing rules.
@@ -336,11 +363,11 @@ type SAMLObservation struct {
 	SubjectNameIDTemplate *string `json:"subjectNameIdTemplate,omitempty" tf:"subject_name_id_template,omitempty"`
 
 	// Username template. Default is: "${source.login}"
-	// Username template
+	// Username template. Default: `${source.login}`
 	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
 
 	// Push username on update. Valid values: "PUSH" and "DONT_PUSH".
-	// Push username on update
+	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
 	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
 
 	// Username template suffix.
@@ -348,7 +375,7 @@ type SAMLObservation struct {
 	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
 
 	// Username template type. Default is: "BUILT_IN".
-	// Username template type
+	// Username template type. Default: `BUILT_IN`
 	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 }
 
@@ -365,14 +392,18 @@ type SAMLParameters struct {
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
 	// Enable self-service. Default is: false.
-	// Enable self service
+	// Enable self service. Default is `false`
 	// +kubebuilder:validation:Optional
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
 	// An array of ACS endpoints. You can configure a maximum of 100 endpoints.
-	// List of ACS endpoints for this SAML application
+	// An array of ACS endpoints. You can configure a maximum of 100 endpoints.
 	// +kubebuilder:validation:Optional
 	AcsEndpoints []*string `json:"acsEndpoints,omitempty" tf:"acs_endpoints,omitempty"`
+
+	// ACS endpoints with indices, as a set of maps with `url` and `index` keys.
+	// +kubebuilder:validation:Optional
+	AcsEndpointsIndices []AcsEndpointsIndicesParameters `json:"acsEndpointsIndices,omitempty" tf:"acs_endpoints_indices,omitempty"`
 
 	// Application notes for admins.
 	// Application notes for admins.
@@ -380,7 +411,7 @@ type SAMLParameters struct {
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
 	// Displays specific appLinks for the app. The value for each application link should be boolean.
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	// +kubebuilder:validation:Optional
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
@@ -404,7 +435,7 @@ type SAMLParameters struct {
 	Audience *string `json:"audience,omitempty" tf:"audience,omitempty"`
 
 	// The ID of the associated app_signon_policy. If this property is removed from the application the default sign-on-policy will be associated with this application.
-	// Id of this apps authentication policy
+	// The ID of the associated `app_signon_policy`. If this property is removed from the application the `default` sign-on-policy will be associated with this application.y
 	// +kubebuilder:validation:Optional
 	AuthenticationPolicy *string `json:"authenticationPolicy,omitempty" tf:"authentication_policy,omitempty"`
 
@@ -414,7 +445,7 @@ type SAMLParameters struct {
 	AuthnContextClassRef *string `json:"authnContextClassRef,omitempty" tf:"authn_context_class_ref,omitempty"`
 
 	// Display auto submit toolbar. Default is: false
-	// Display auto submit toolbar
+	// Display auto submit toolbar. Default is: `false`
 	// +kubebuilder:validation:Optional
 	AutoSubmitToolbar *bool `json:"autoSubmitToolbar,omitempty" tf:"auto_submit_toolbar,omitempty"`
 
@@ -449,7 +480,7 @@ type SAMLParameters struct {
 	HideWeb *bool `json:"hideWeb,omitempty" tf:"hide_web,omitempty"`
 
 	// Prompt user to re-authenticate if SP asks for it. Default is: false
-	// Prompt user to re-authenticate if SP asks for it
+	// Prompt user to re-authenticate if SP asks for it. Default is: `false`
 	// +kubebuilder:validation:Optional
 	HonorForceAuthn *bool `json:"honorForceAuthn,omitempty" tf:"honor_force_authn,omitempty"`
 
@@ -469,27 +500,36 @@ type SAMLParameters struct {
 	InlineHookID *string `json:"inlineHookId,omitempty" tf:"inline_hook_id,omitempty"`
 
 	// Certificate name. This modulates the rotation of keys. New name == new key. Required to be set with key_years_valid.
-	// Certificate name. This modulates the rotation of keys. New name == new key.
+	// Certificate name. This modulates the rotation of keys. New name == new key. Required to be set with `key_years_valid`
 	// +kubebuilder:validation:Optional
 	KeyName *string `json:"keyName,omitempty" tf:"key_name,omitempty"`
 
 	// Number of years the certificate is valid (2 - 10 years).
-	// Number of years the certificate is valid.
+	// Number of years the certificate is valid (2 - 10 years).
 	// +kubebuilder:validation:Optional
 	KeyYearsValid *float64 `json:"keyYearsValid,omitempty" tf:"key_years_valid,omitempty"`
 
 	// label of application.
-	// Pretty name of app.
+	// The Application's display name.
 	// +kubebuilder:validation:Optional
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
 	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	// +kubebuilder:validation:Optional
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
 	// name of application from the Okta Integration Network, if not included a custom app will be created.  If not provided the following arguments are required:
-	// Name of preexisting SAML application. For instance 'slack'
+	// Name of application from the Okta Integration Network. For instance 'slack'. If not included a custom app will be created.  If not provided the following arguments are required:
+	// 'sso_url'
+	// 'recipient'
+	// 'destination'
+	// 'audience'
+	// 'subject_name_id_template'
+	// 'subject_name_id_format'
+	// 'signature_algorithm'
+	// 'digest_algorithm'
+	// 'authn_context_class_ref'
 	// +kubebuilder:validation:Optional
 	PreconfiguredApp *string `json:"preconfiguredApp,omitempty" tf:"preconfigured_app,omitempty"`
 
@@ -514,17 +554,17 @@ type SAMLParameters struct {
 	SAMLSignedRequestEnabled *bool `json:"samlSignedRequestEnabled,omitempty" tf:"saml_signed_request_enabled,omitempty"`
 
 	// SAML version for the app's sign-on mode. Valid values are: "2.0" or "1.1". Default is "2.0".
-	// SAML version for the app's sign-on mode
+	// SAML version for the app's sign-on mode. Valid values are: `2.0` or `1.1`. Default is `2.0`
 	// +kubebuilder:validation:Optional
 	SAMLVersion *string `json:"samlVersion,omitempty" tf:"saml_version,omitempty"`
 
 	// Signature algorithm used ot digitally sign the assertion and response.
-	// Signature algorithm used ot digitally sign the assertion and response
+	// Signature algorithm used to digitally sign the assertion and response
 	// +kubebuilder:validation:Optional
 	SignatureAlgorithm *string `json:"signatureAlgorithm,omitempty" tf:"signature_algorithm,omitempty"`
 
 	// x509 encoded certificate that the Service Provider uses to sign Single Logout requests.  Note: should be provided without -----BEGIN CERTIFICATE----- and -----END CERTIFICATE-----, see official documentation.
-	// x509 encoded certificate that the Service Provider uses to sign Single Logout requests
+	// x509 encoded certificate that the Service Provider uses to sign Single Logout requests. Note: should be provided without `-----BEGIN CERTIFICATE-----` and `-----END CERTIFICATE-----`, see [official documentation](https://developer.okta.com/docs/reference/api/apps/#service-provider-certificate).
 	// +kubebuilder:validation:Optional
 	SingleLogoutCertificate *string `json:"singleLogoutCertificate,omitempty" tf:"single_logout_certificate,omitempty"`
 
@@ -549,7 +589,7 @@ type SAMLParameters struct {
 	SsoURL *string `json:"ssoUrl,omitempty" tf:"sso_url,omitempty"`
 
 	// status of application.
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
@@ -564,12 +604,12 @@ type SAMLParameters struct {
 	SubjectNameIDTemplate *string `json:"subjectNameIdTemplate,omitempty" tf:"subject_name_id_template,omitempty"`
 
 	// Username template. Default is: "${source.login}"
-	// Username template
+	// Username template. Default: `${source.login}`
 	// +kubebuilder:validation:Optional
 	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
 
 	// Push username on update. Valid values: "PUSH" and "DONT_PUSH".
-	// Push username on update
+	// Push username on update. Valid values: `PUSH` and `DONT_PUSH`
 	// +kubebuilder:validation:Optional
 	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
 
@@ -579,7 +619,7 @@ type SAMLParameters struct {
 	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
 
 	// Username template type. Default is: "BUILT_IN".
-	// Username template type
+	// Username template type. Default: `BUILT_IN`
 	// +kubebuilder:validation:Optional
 	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 }

@@ -21,7 +21,7 @@ type ServerPolicyRuleObservation struct {
 	// Auth server ID
 	AuthServerID *string `json:"authServerId,omitempty" tf:"auth_server_id,omitempty"`
 
-	// Accepted grant type values: authorization_code, implicit, password, client_credentials
+	// Accepted grant type values, `authorization_code`, `implicit`, `password`, `client_credentials`, `urn:ietf:params:oauth:grant-type:saml2-bearer` (*Early Access Property*), `urn:ietf:params:oauth:grant-type:token-exchange` (*Early Access Property*),`urn:ietf:params:oauth:grant-type:device_code` (*Early Access Property*), `interaction_code` (*OIE only*). For `implicit` value either `user_whitelist` or `group_whitelist` should be set.
 	GrantTypeWhitelist []*string `json:"grantTypeWhitelist,omitempty" tf:"grant_type_whitelist,omitempty"`
 
 	// Specifies a set of Groups whose Users are to be excluded.
@@ -53,6 +53,7 @@ type ServerPolicyRuleObservation struct {
 	// Scopes allowed for this policy rule. They can be whitelisted by name or all can be whitelisted with ` * `
 	ScopeWhitelist []*string `json:"scopeWhitelist,omitempty" tf:"scope_whitelist,omitempty"`
 
+	// Default to `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// The rule is the system (default) rule for its associated policy
@@ -88,7 +89,7 @@ type ServerPolicyRuleParameters struct {
 	// +kubebuilder:validation:Optional
 	AuthServerIDSelector *v1.Selector `json:"authServerIdSelector,omitempty" tf:"-"`
 
-	// Accepted grant type values: authorization_code, implicit, password, client_credentials
+	// Accepted grant type values, `authorization_code`, `implicit`, `password`, `client_credentials`, `urn:ietf:params:oauth:grant-type:saml2-bearer` (*Early Access Property*), `urn:ietf:params:oauth:grant-type:token-exchange` (*Early Access Property*),`urn:ietf:params:oauth:grant-type:device_code` (*Early Access Property*), `interaction_code` (*OIE only*). For `implicit` value either `user_whitelist` or `group_whitelist` should be set.
 	// +kubebuilder:validation:Optional
 	GrantTypeWhitelist []*string `json:"grantTypeWhitelist,omitempty" tf:"grant_type_whitelist,omitempty"`
 
@@ -138,6 +139,7 @@ type ServerPolicyRuleParameters struct {
 	// +kubebuilder:validation:Optional
 	ScopeWhitelist []*string `json:"scopeWhitelist,omitempty" tf:"scope_whitelist,omitempty"`
 
+	// Default to `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 

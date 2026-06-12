@@ -24,7 +24,7 @@ type BasicAuthObservation struct {
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
 	// Enable self-service. By default, it is false.
-	// Enable self service
+	// Enable self service. Default is `false`
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
 	// Application notes for admins.
@@ -32,16 +32,19 @@ type BasicAuthObservation struct {
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
 	// Displays specific appLinks for the app. The value for each application link should be boolean.
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
 	// The URL of the authenticating site for this app.
-	// Login button field
+	// The URL of the authenticating site for this app.
 	AuthURL *string `json:"authUrl,omitempty" tf:"auth_url,omitempty"`
 
 	// Display auto submit toolbar.
 	// Display auto submit toolbar
 	AutoSubmitToolbar *bool `json:"autoSubmitToolbar,omitempty" tf:"auto_submit_toolbar,omitempty"`
+
+	// Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`, `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`, or `SHARED_USERNAME_AND_PASSWORD`
+	CredentialsScheme *string `json:"credentialsScheme,omitempty" tf:"credentials_scheme,omitempty"`
 
 	// Application notes for end users.
 	// Application notes for end users.
@@ -59,11 +62,11 @@ type BasicAuthObservation struct {
 	ID *string `json:"id,omitempty" tf:"id,omitempty"`
 
 	// The Application's display name.
-	// Pretty name of app.
+	// The Application's display name.
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
 	// Local path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
 	// Direct link of application logo.
@@ -73,16 +76,38 @@ type BasicAuthObservation struct {
 	// Name of the app.
 	Name *string `json:"name,omitempty" tf:"name,omitempty"`
 
+	// Allow user to reveal password. Default is false. It can not be set to true if credentials_scheme is "ADMIN_SETS_CREDENTIALS", "SHARED_USERNAME_AND_PASSWORD" or "EXTERNAL_PASSWORD_SYNC".
+	RevealPassword *bool `json:"revealPassword,omitempty" tf:"reveal_password,omitempty"`
+
+	// Shared password, required for certain schemes.
+	SharedPassword *string `json:"sharedPassword,omitempty" tf:"shared_password,omitempty"`
+
+	// Shared username, required for certain schemes.
+	SharedUsername *string `json:"sharedUsername,omitempty" tf:"shared_username,omitempty"`
+
 	// Sign on mode of application.
 	SignOnMode *string `json:"signOnMode,omitempty" tf:"sign_on_mode,omitempty"`
 
 	// Status of application. ("ACTIVE" or "INACTIVE").
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// The URL of the sign-in page for this app.
-	// Login password field
+	// The URL of the sign-in page for this app.
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
+
+	// Username template. Default: `${source.login}`
+	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
+
+	// Status of application. ("ACTIVE" or "INACTIVE").
+	// Push username on update. Valid values: `PUSH`, `DONT_PUSH` and `NOT_CONFIGURED`
+	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
+
+	// Username template suffix
+	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
+
+	// Username template type. Default: `BUILT_IN`. Valid values: `NONE`, `CUSTOM`, `BUILT_IN`
+	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 }
 
 type BasicAuthParameters struct {
@@ -98,7 +123,7 @@ type BasicAuthParameters struct {
 	AccessibilityLoginRedirectURL *string `json:"accessibilityLoginRedirectUrl,omitempty" tf:"accessibility_login_redirect_url,omitempty"`
 
 	// Enable self-service. By default, it is false.
-	// Enable self service
+	// Enable self service. Default is `false`
 	// +kubebuilder:validation:Optional
 	AccessibilitySelfService *bool `json:"accessibilitySelfService,omitempty" tf:"accessibility_self_service,omitempty"`
 
@@ -108,12 +133,12 @@ type BasicAuthParameters struct {
 	AdminNote *string `json:"adminNote,omitempty" tf:"admin_note,omitempty"`
 
 	// Displays specific appLinks for the app. The value for each application link should be boolean.
-	// Displays specific appLinks for the app
+	// Displays specific appLinks for the app. The value for each application link should be boolean.
 	// +kubebuilder:validation:Optional
 	AppLinksJSON *string `json:"appLinksJson,omitempty" tf:"app_links_json,omitempty"`
 
 	// The URL of the authenticating site for this app.
-	// Login button field
+	// The URL of the authenticating site for this app.
 	// +kubebuilder:validation:Optional
 	AuthURL *string `json:"authUrl,omitempty" tf:"auth_url,omitempty"`
 
@@ -121,6 +146,10 @@ type BasicAuthParameters struct {
 	// Display auto submit toolbar
 	// +kubebuilder:validation:Optional
 	AutoSubmitToolbar *bool `json:"autoSubmitToolbar,omitempty" tf:"auto_submit_toolbar,omitempty"`
+
+	// Application credentials scheme. One of: `EDIT_USERNAME_AND_PASSWORD`, `ADMIN_SETS_CREDENTIALS`, `EDIT_PASSWORD_ONLY`, `EXTERNAL_PASSWORD_SYNC`, or `SHARED_USERNAME_AND_PASSWORD`
+	// +kubebuilder:validation:Optional
+	CredentialsScheme *string `json:"credentialsScheme,omitempty" tf:"credentials_scheme,omitempty"`
 
 	// Application notes for end users.
 	// Application notes for end users.
@@ -138,24 +167,53 @@ type BasicAuthParameters struct {
 	HideWeb *bool `json:"hideWeb,omitempty" tf:"hide_web,omitempty"`
 
 	// The Application's display name.
-	// Pretty name of app.
+	// The Application's display name.
 	// +kubebuilder:validation:Optional
 	Label *string `json:"label,omitempty" tf:"label,omitempty"`
 
 	// Local path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
-	// Local path to logo of the application.
+	// Local file path to the logo. The file must be in PNG, JPG, or GIF format, and less than 1 MB in size.
 	// +kubebuilder:validation:Optional
 	Logo *string `json:"logo,omitempty" tf:"logo,omitempty"`
 
+	// Allow user to reveal password. Default is false. It can not be set to true if credentials_scheme is "ADMIN_SETS_CREDENTIALS", "SHARED_USERNAME_AND_PASSWORD" or "EXTERNAL_PASSWORD_SYNC".
+	// +kubebuilder:validation:Optional
+	RevealPassword *bool `json:"revealPassword,omitempty" tf:"reveal_password,omitempty"`
+
+	// Shared password, required for certain schemes.
+	// +kubebuilder:validation:Optional
+	SharedPassword *string `json:"sharedPassword,omitempty" tf:"shared_password,omitempty"`
+
+	// Shared username, required for certain schemes.
+	// +kubebuilder:validation:Optional
+	SharedUsername *string `json:"sharedUsername,omitempty" tf:"shared_username,omitempty"`
+
 	// Status of application. ("ACTIVE" or "INACTIVE").
-	// Status of application.
+	// Status of application. By default, it is `ACTIVE`
 	// +kubebuilder:validation:Optional
 	Status *string `json:"status,omitempty" tf:"status,omitempty"`
 
 	// The URL of the sign-in page for this app.
-	// Login password field
+	// The URL of the sign-in page for this app.
 	// +kubebuilder:validation:Optional
 	URL *string `json:"url,omitempty" tf:"url,omitempty"`
+
+	// Username template. Default: `${source.login}`
+	// +kubebuilder:validation:Optional
+	UserNameTemplate *string `json:"userNameTemplate,omitempty" tf:"user_name_template,omitempty"`
+
+	// Status of application. ("ACTIVE" or "INACTIVE").
+	// Push username on update. Valid values: `PUSH`, `DONT_PUSH` and `NOT_CONFIGURED`
+	// +kubebuilder:validation:Optional
+	UserNameTemplatePushStatus *string `json:"userNameTemplatePushStatus,omitempty" tf:"user_name_template_push_status,omitempty"`
+
+	// Username template suffix
+	// +kubebuilder:validation:Optional
+	UserNameTemplateSuffix *string `json:"userNameTemplateSuffix,omitempty" tf:"user_name_template_suffix,omitempty"`
+
+	// Username template type. Default: `BUILT_IN`. Valid values: `NONE`, `CUSTOM`, `BUILT_IN`
+	// +kubebuilder:validation:Optional
+	UserNameTemplateType *string `json:"userNameTemplateType,omitempty" tf:"user_name_template_type,omitempty"`
 }
 
 // BasicAuthSpec defines the desired state of BasicAuth
